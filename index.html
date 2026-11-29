@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Методический кабинет педагога АФК</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE lively learning app for PE teachers: sporty, warm, confident
+   IDEA a para-sport pictogram set: every group has its own colour and its own sport scene
+   PICTURE large pictogram scenes (runner with guide, balance beam, boccia, hoops, visual schedule) on full colour fields
+   COLOUR deep sea band #0e3b4c, mint accent; group colours amber-brown, blue, magenta, teal, violet; tinted page ground with white cards
+   TYPE Unbounded display + Onest text
+   LAYOUT home: colour band with title, cards overlap the band; group page: full-colour hero with scene, wrapping tab chips, tinted cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5f9,#0d1117);--card:light-dark(#ffffff,#161b23);--soft:light-dark(#eef2f7,#1d232d);--soft2:light-dark(#e3e9f1,#262d39);
+--ink:light-dark(#121826,#eef2f7);--mute:light-dark(#566175,#9ba6b6);--line:light-dark(#dde3ec,#2a313d);
+--band:#0e3b4c;--mint:#7fe3d4;--acc:light-dark(#0b7d8f,#5fd3e6);
+--v:#b4580a;--h:#2457e0;--o:#d0266e;--i:#0b8a7d;--a:#6d3be0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,46px);font-weight:800}h2{font-size:clamp(21px,2.6vw,28px);font-weight:700}h3{font-size:16px;font-weight:700}
+p{margin:0 0 10px;max-width:72ch}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bar{position:sticky;top:0;z-index:10;background:var(--band);color:#fff}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px Unbounded,sans-serif;color:#fff;text-decoration:none;flex:none;white-space:nowrap}
+.logo span{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--band);font-size:12px;font-weight:800}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-end}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:#cfe3ea;font:600 15px Onest,sans-serif;padding:9px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a[aria-current=page]{background:var(--mint);color:var(--band)}
+.nav a:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+main{padding:28px 0 60px}
+.view{display:none}.view.on{display:block}
+.lead{font-size:17px;color:var(--mute);margin-top:10px}
+.homeband{background:var(--band);color:#fff;margin:-28px calc(50% - 50vw) 0;padding:clamp(28px,5vw,56px) 0 120px;position:relative;overflow:hidden}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+#hbart{width:100%;max-height:360px;border-radius:24px;background:rgba(255,255,255,.07)}
+@media(max-width:800px){.hb{grid-template-columns:minmax(0,1fr)}#hbart{display:none}.nav{justify-content:flex-start}}
+.homeband h1{color:#fff;font-size:clamp(30px,5vw,54px)}
+.homeband p{color:#cfe3ea;font-size:18px;margin-top:14px}
+.homeband .sub{color:var(--mint);font:600 clamp(17px,1.8vw,20px)/1.35 Onest,sans-serif;margin-top:14px}
+.homeband .lanes{position:absolute;inset:auto 0 0 0;height:120px;opacity:.18}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px}
+.stats div{color:#cfe3ea;font-size:14px}
+.stats b{display:block;font:800 clamp(24px,3vw,32px)/1 Unbounded,sans-serif;color:var(--mint)}
+.groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:-96px 0 36px;position:relative}
+.gcard{position:relative;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;text-decoration:none;color:#fff;background:var(--c);border-radius:24px;padding:12px 14px 18px;min-height:0;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .2s}
+.gcard:hover{transform:translateY(-4px)}
+.gcard svg{width:100%;height:auto;aspect-ratio:16/10;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.12)}
+.gcard b{font:700 15.5px/1.2 Unbounded,sans-serif}
+.gcard small{font-size:13.5px;opacity:.92;line-height:1.35}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.qcard{background:var(--card);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;min-height:130px;border:1px solid var(--line)}
+.qcard b{font:700 15.5px Unbounded,sans-serif}
+.qcard span{color:var(--mute);font-size:14.5px}
+.qcard strong{font:800 24px Unbounded,sans-serif;color:var(--acc);margin-top:auto}
+.hero{border-radius:28px;padding:clamp(20px,3vw,34px);background:var(--c);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;overflow:hidden}
+.hero svg{width:100%;height:auto;aspect-ratio:16/10;border-radius:20px;background:rgba(255,255,255,.12)}
+.hero h1{color:#fff}
+.hero p{color:#fff;opacity:.95}
+.hero ul{margin:10px 0 0;padding-left:20px}.hero li{margin-bottom:5px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);text-decoration:none;font-weight:600;margin-bottom:12px;min-height:44px}
+.seg{display:flex;gap:8px;margin:22px 0;flex-wrap:wrap}
+.seg button{border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Onest,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-selected=true]{background:var(--gc,var(--ink));border-color:var(--gc,var(--ink));color:#fff}
+.scpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0 18px}
+.scpick button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px/1.3 Onest,sans-serif;padding:12px 14px;border-radius:16px;cursor:pointer;min-height:64px}
+.scpick button b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);font:700 15px Unbounded,sans-serif;color:var(--c)}
+.scpick button[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.scpick button[aria-selected=true] b{background:var(--c);color:#fff}
+.pane{display:none}.pane.on{display:block}
+.pane h2{display:flex;align-items:center;gap:12px}
+.pane h2::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,var(--acc));flex:none;transform:rotate(45deg)}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;border:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.cols3,.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.facts3 .card{border-top:6px solid var(--c,var(--acc))}
+.facts3 p{font-size:15.5px}
+.kv p{margin:0}
+.kv h3,.facts3 h3{color:var(--c,var(--acc));margin-bottom:8px}
+.kv ul{margin:0;padding-left:18px}.kv li{margin-bottom:5px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--soft);border-radius:14px;padding:12px 14px}
+.steps .tm{font:700 13px Unbounded,sans-serif;color:#fff;background:var(--c,var(--acc));border-radius:10px;padding:7px 10px;white-space:nowrap;height:max-content}
+.steps b{display:block;margin-bottom:2px}
+.callout{border-radius:16px;padding:14px 16px;background:color-mix(in srgb,var(--c,var(--acc)) 14%,var(--card));margin-top:14px;border:1px solid color-mix(in srgb,var(--c,var(--acc)) 30%,transparent)}
+.callout b{color:var(--c,var(--acc))}
+.callout ul{margin:6px 0 0;padding-left:18px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:#fff;background:var(--c,var(--band));font-size:14px}
+tr:last-child td{border-bottom:0}
+td b{color:var(--c,inherit)}
+.scroll{overflow-x:auto}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0;display:grid;grid-template-columns:74px minmax(0,1fr);overflow:hidden}
+.spine{background:var(--sc,var(--band));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 6px;font:800 17px Unbounded,sans-serif}
+.spine i{width:30px;height:3px;background:rgba(255,255,255,.6);border-radius:2px;display:block;margin:3px 0}
+.book .in{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.book .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.yr{display:none}
+.pill{font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:0}
+.book .ref{font-weight:600;line-height:1.4}
+.book .sum{color:var(--mute);font-size:15px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select,textarea{font:16px Onest,sans-serif;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.tools input{flex:1 1 280px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Onest,sans-serif;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}
+textarea{width:100%;min-height:110px}
+.row2{display:flex;gap:10px;flex-wrap:wrap}.row2>*{flex:1 1 150px}.row2 select,.row2 input{width:100%}
+.res{background:var(--band);color:#fff;border-radius:18px;padding:20px}
+.res .note,.res div{color:#cfe3ea}
+.big{font:800 clamp(28px,4.5vw,40px)/1.05 Unbounded,sans-serif;color:var(--mint)!important}
+.lvl{display:grid;gap:8px;margin-top:12px}
+.lvl div{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.lvl .b{height:10px;border-radius:5px;background:var(--mint)}
+.medals{display:grid;gap:14px;margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.mrow{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3em;gap:14px;align-items:center}
+.mrow small{display:block;color:var(--mute);font-size:13px}
+.sb{display:flex;height:30px;border-radius:8px;overflow:hidden;background:var(--soft)}
+.sb span{height:100%}
+.gd{background:#e0ac00}.sv{background:#a7b2ba}.bz{background:#c47a3c}
+.mrow .t{font:800 20px Unbounded,sans-serif;text-align:right}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.evs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.evs .card{border-top:6px solid #e0ac00}
+.evs ul{margin:8px 0 0;padding-left:18px}.evs li{margin-bottom:6px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px}
+.q p{font-weight:700}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:15px Onest,sans-serif;padding:11px 14px;border-radius:12px;min-height:44px;cursor:pointer}
+.q button.ok{border-color:#1d9a55;background:light-dark(#e7f6ee,#12301f)}
+.q button.no{border-color:var(--o);background:light-dark(#fdeceb,#3b1b19)}
+.q .ex{display:none;font-size:14.5px;color:var(--mute)}.q.done .ex{display:block}
+.btn{border:0;background:var(--band);color:#fff;font:600 15px Onest,sans-serif;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer}
+footer{background:var(--band);color:#cfe3ea;font-size:14px;padding:28px 0}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px}
+.fl{font-size:13px;color:var(--mint);font-weight:600;margin-bottom:4px}
+.fn{display:block;font:700 18px/1.3 Unbounded,sans-serif;color:#fff;margin-bottom:4px}
+.cite{color:#fff;margin-bottom:10px}
+.ghostb{background:transparent;border:1px solid #cfe3ea;color:#fff}
+.fs{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:13.5px}
+@media(max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
+.help{margin-top:16px;background:var(--soft);border-radius:16px;padding:14px 18px}
+.help ol{margin:8px 0 0;padding-left:20px}.help li{margin-bottom:6px}
+.help p{margin:8px 0 0}
+.help details{margin-top:10px}
+.expl{color:#fff!important;margin:12px 0 0;font-size:15px}
+.qt{font-size:12.5px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.qres{background:var(--band);color:#fff;border-radius:20px;padding:20px 22px;margin:6px 0 16px}
+.qres p{color:#cfe3ea;margin:6px 0 12px}
+.qres .btn{background:var(--mint);color:var(--band)}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.pagehead{display:flex;align-items:center;gap:18px;margin-bottom:6px}
+.pagehead svg{width:64px;height:64px;flex:none}
+@media(max-width:1000px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.cols3,.facts3,.cols,.calc,.hero,.books,.evs{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1}.logo b{display:none}}
+@media(max-width:600px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{min-height:220px}.mrow{grid-template-columns:minmax(0,1fr) 3em}.mrow .sb{grid-column:1/-1;grid-row:2}.book{grid-template-columns:54px minmax(0,1fr)}.spine{font-size:14px}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.gcard{transition:none}.gcard:hover{transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="logo" href="#home"><span>АФК</span><b>Методический кабинет педагога АФК</b></a>
+ <nav class="nav" id="nav">
+  <a href="#home">Главная</a><a href="#books">Литература</a><a href="#results">Результаты РК</a><a href="#tools">Калькуляторы</a><a href="#quiz">Самопроверка</a><a href="#slovar">Словарь</a>
+ </nav>
+</div></header>
+
+<main><div class="wrap">
+
+<section class="view" id="v-home">
+ <div class="homeband"><div class="wrap hb"><div>
+ <h1>Методический кабинет педагога АФК</h1>
+ <p class="sub">Ресурс для учителей физической культуры, педагогов АФК, слушателей курсов повышения квалификации педагогов</p>
+ <p>Выберите группу обучающихся: для каждой есть характеристика, методика, сценарии уроков, тесты и литература.</p></div><svg id="hbart" viewBox="0 0 320 400" aria-hidden="true"></svg></div>
+ <svg class="lanes" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3"><path d="M0 30 Q600 -10 1200 30"/><path d="M0 60 Q600 20 1200 60"/><path d="M0 90 Q600 50 1200 90"/><path d="M0 118 Q600 80 1200 118"/></g></svg></div>
+ <div class="groups" id="groups"></div>
+ <h2>Разделы кабинета</h2>
+ <div class="quick" style="margin-top:14px">
+  <a class="qcard" href="#books"><b>Литература</b><span>Учебники и статьи 2021–2026 годов с кратким содержанием</span><strong id="qBooks"></strong></a>
+  <a class="qcard" href="#results"><b>Результаты РК</b><span>Паралимпийцы и сурдлимпийцы на играх</span><strong>9 медалей</strong></a>
+  <a class="qcard" href="#tools"><b>Калькуляторы</b><span>Нормативы своей группы и дозирование нагрузки по ЧСС</span><strong>2</strong></a>
+  <a class="qcard" href="#quiz"><b>Самопроверка</b><span>Тест для слушателей курсов ПК</span><strong id="qBank"></strong></a>
+  <a class="qcard" href="#slovar"><b>Словарь терминов</b><span>Русско-казахский словарь по АФК и инклюзии</span><strong id="qTerms"></strong></a>
+ </div>
+</section>
+
+<section class="view" id="v-group"><div id="gpage"></div></section>
+
+<section class="view" id="v-books">
+ <h1>Литература</h1>
+ <p class="lead">Учебники, пособия и научные статьи, изданные за последние пять лет. Каждое издание снабжено кратким содержанием.</p>
+ <div class="tools"><input id="q" type="search" placeholder="Поиск: автор, название, тема" aria-label="Поиск"></div>
+ <div class="tools" id="bfil" style="margin-top:-6px"></div>
+ <div class="books" id="blist"></div>
+ <details><summary>Классические учебники, изданные до 2021 года</summary><div class="books" id="classic" style="margin-top:10px"></div></details>
+ <p class="note">Выходные данные проверены по каталогам издательств и рабочим программам вузов. Перед включением в силлабус уточните наличие в библиотеке КНУС и на платформах «Юрайт» и «Лань».</p>
+</section>
+
+<section class="view" id="v-results">
+ <div class="pagehead"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 4h10l6 18h-10zM44 4H34l-6 18h10z" fill="#2457e0"/><circle cx="32" cy="40" r="18" fill="#e0ac00"/><circle cx="32" cy="40" r="12" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 33l2 5 5 .5-4 3.5 1 5-4-2.5-4 2.5 1-5-4-3.5 5-.5z" fill="#fff"/></svg><h1>Казахстан на Паралимпийских и Сурдлимпийских играх</h1></div>
+ <p class="lead">Лучший результат страны на летних Паралимпийских играх показан в Париже в 2024 году: 9 медалей. Сурдлимпийцы в Токио в 2025 году выиграли 8 золотых медалей, а сборная по сурдодзюдо заняла первое командное место.</p>
+ <div class="legend"><span><i class="gd"></i>золото</span><span><i class="sv"></i>серебро</span><span><i class="bz"></i>бронза</span></div>
+ <div class="medals" id="medals"></div>
+ <div class="evs" id="evs"></div>
+ <p class="note">Источники: Министерство туризма и спорта РК, Kazinform, 24.kz, Forbes.kz.</p>
+</section>
+
+<section class="view" id="v-tools">
+ <h1>Калькуляторы</h1>
+ <p class="lead">Единых государственных нормативов физической подготовленности для лиц с инвалидностью в РК нет, поэтому подготовленность оценивают по динамике или по нормам собственной группы. Разрядные требования в параспорте задаёт Единая спортивная классификация РК.</p>
+ <div class="card" style="margin-top:20px">
+  <h2>Нормативы своей группы</h2>
+  <div class="calc" style="margin-top:8px">
+   <div>
+    <label for="data">Результаты группы</label>
+    <textarea id="data">18 21 15 24 19 22 17 20 26 16 23 19 21 18 25</textarea>
+    <div class="row2">
+     <div><label for="dir">Какой результат лучше</label><select id="dir"><option value="1">Больше (повторения, см)</option><option value="-1">Меньше (секунды)</option></select></div>
+     <div><label for="me">Результат обучающегося</label><input id="me" type="number" step="any" value="23"></div>
+    </div>
+   </div>
+   <div class="res"><div style="color:#cfe3ea;font-size:14px">Уровень обучающегося</div><div class="big" id="grade">—</div><div id="stat" style="color:#cfe3ea;font-size:14px;margin-top:6px"></div><div class="lvl" id="lvls"></div><p id="expl" class="expl"></p></div>
+  </div>
+  <div class="help"><b>Как пользоваться</b><ol>
+   <li>Протестируйте группу и запишите результаты всех учеников. Пример в поле: число повторений в отжиманиях от скамьи у 15 подростков. Каждое число означает результат одного ученика.</li>
+   <li>Сотрите пример и вставьте свои результаты через пробел или каждый с новой строки. Дробные числа пишите через запятую или точку: 5,4 или 5.4.</li>
+   <li>Выберите направление: «Больше» для повторений, сантиметров, метров; «Меньше» для секунд.</li>
+   <li>Введите результат ученика, которого нужно оценить. Уровень появится справа сразу.</li></ol>
+   <details><summary>Что означают цифры справа</summary><p><b>Среднее (M)</b> показывает типичный результат группы. <b>σ (стандартное отклонение)</b> показывает, насколько сильно ученики отличаются друг от друга: чем больше σ, тем разнороднее группа.</p><p>Уровни строятся от среднего: средний уровень занимает полосу M ± 0,5σ, уровни «выше среднего» и «ниже среднего» расположены до 1,5σ от среднего, за этими границами находятся высокий и низкий уровни. Ширина цветной полосы показывает, какая доля группы попала на каждый уровень. Диапазоны справа можно переносить в таблицу нормативов своей группы.</p><p>Нормы надёжны при 20–30 и более учениках одной нозологии и одного возраста. Для оценки отдельного ученика с инвалидностью важнее сравнение с его собственным исходным результатом.</p></details></div>
+ </div>
+ <div class="card" style="margin-top:16px">
+  <h2>Целевая ЧСС на занятии</h2>
+  <div class="calc" style="margin-top:8px">
+   <div class="row2">
+    <div><label for="age">Возраст, лет</label><input id="age" type="number" value="16"></div>
+    <div><label for="rest">ЧСС покоя, уд/мин</label><input id="rest" type="number" value="72"></div>
+    <div><label for="int">Интенсивность</label><select id="int"><option value="0.4">40 %, вводный период</option><option value="0.5" selected>50 %</option><option value="0.6">60 %</option><option value="0.7">70 %, тренировочная зона</option></select></div>
+   </div>
+   <div class="res"><div style="color:#cfe3ea;font-size:14px">По формуле Карвонена</div><div class="big" id="hr">—</div><p class="note">При повреждении спинного мозга выше Th6 прирост ЧСС ограничен, поэтому нагрузку оценивают по шкале Борга (RPE 11–14) и следят за признаками автономной дисрефлексии.</p></div>
+  </div>
+  <div class="help"><b>Как это считается</b><p>Формула Карвонена: целевая ЧСС = ЧСС покоя + (220 − возраст − ЧСС покоя) × интенсивность. Здесь 220 − возраст означает ориентировочную максимальную ЧСС, а разность с ЧСС покоя называется резервом ЧСС.</p><p id="hrex"></p><p>ЧСС покоя измеряйте утром или после 5 минут отдыха сидя, за 30 секунд, и умножайте на 2. На занятии пульс проверяют сразу после упражнения за 10 секунд и умножают на 6. Для начинающих и при слабой подготовленности берут 40–50 %, для тренированных 60–70 %.</p></div>
+ </div>
+</section>
+
+<section class="view" id="v-slovar">
+ <h1>Русско-казахский словарь терминов АФК</h1>
+ <p class="lead">Основные термины адаптивной физической культуры, инклюзивного образования и параспорта. Где в казахскоязычной литературе встречается несколько вариантов, они даны через точку с запятой.</p>
+ <div class="tools"><input id="tq" type="search" placeholder="Поиск на русском или казахском" aria-label="Поиск термина"><button class="btn" id="tcopy">Скопировать словарь</button></div>
+ <div class="tools" id="tfil" style="margin-top:-6px"></div>
+ <div class="scroll"><table class="stack" id="ttab"><thead><tr><th>Русский</th><th>Қазақша</th><th>Примечание</th></tr></thead><tbody></tbody></table></div>
+ <p class="note" id="tcount"></p>
+ <p class="note">Перед публикацией учебных материалов сверяйте термины с базой Республиканской терминологической комиссии (termincom.kz) и типовыми учебными программами МП РК на казахском языке. Терминология АФК на казахском ещё не устоялась, поэтому в одном тексте используйте один вариант термина.</p>
+</section>
+
+<section class="view" id="v-quiz">
+ <h1>Самопроверка</h1>
+ <p class="lead">При каждом прохождении выбирается 10 случайных вопросов из банка. Выберите тему или проходите тест по всем темам. Пояснение появляется после ответа.</p>
+ <div class="tools" id="qtop"></div>
+ <p class="note" id="qinfo" style="margin-top:-6px"></p>
+ <div id="quizbox" style="margin-top:14px"></div>
+ <div id="qresult"></div>
+ <p style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn" id="qreset">Новый тест</button> <b id="qscore"></b></p>
+</section>
+
+</div></main>
+<footer><div class="wrap foot">
+ <div><div class="fl">Автор-составитель</div><b class="fn">Сыздыкова Сауле Жумабаевна</b><div>кандидат педагогических наук, сеньор-лектор департамента спортивного образования и прикладных наук Казахского национального университета спорта (КНУС), Астана</div></div>
+ <div><div class="fl">Как цитировать</div><div class="cite" id="cite">Сыздыкова С.Ж. Методический кабинет педагога АФК: ресурс для учителей физической культуры, педагогов АФК, слушателей курсов повышения квалификации педагогов [Электронный ресурс]. Астана, 2026.</div><button class="btn ghostb" id="ccopy">Скопировать ссылку</button></div>
+ <div class="fs">Ресурс предназначен для учителей физической культуры, педагогов АФК и слушателей курсов повышения квалификации педагогов по адаптивной физической культуре и инклюзивному образованию. Занятия и тестирование проводятся только при наличии медицинского допуска. © Сыздыкова С.Ж., 2026</div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const L=(c,w,...ps)=>ps.map(p=>`<polyline points="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+const HD=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const GR=`<path d="M0 182 H320" stroke="rgba(255,255,255,.5)" stroke-width="3"/>`;
+const W="#fff",K="#14202b",Y="#ffd34d";
+const ART={
+v:GR+`<g stroke="rgba(255,255,255,.35)" stroke-width="2"><path d="M0 196 L120 182"/><path d="M110 200 L190 182"/><path d="M240 200 L250 182"/></g>`
++`<ellipse cx="142" cy="178" rx="30" ry="5" fill="rgba(0,0,0,.18)"/><ellipse cx="222" cy="178" rx="30" ry="5" fill="rgba(0,0,0,.18)"/>`
++L(W,13,"146,70 136,110","146,76 162,92 176,84","146,76 128,90 116,104","136,110 158,136 152,170","136,110 120,140 98,150")+HD(152,52,12,W)+`<rect x="139" y="46" width="26" height="8" rx="3" fill="${K}"/>`
++L("rgba(255,255,255,.85)",13,"226,70 216,110","226,76 242,92 254,84","226,76 206,88 188,86","216,110 238,136 232,170","216,110 200,140 178,150")+HD(232,52,12,"rgba(255,255,255,.85)")
++`<path d="M176 84 L188 86" stroke="${Y}" stroke-width="5" stroke-linecap="round"/>`
++`<circle cx="52" cy="160" r="17" fill="${Y}"/><path d="M36 154 Q52 162 68 154 M36 166 Q52 158 68 166" stroke="${K}" stroke-width="2.5" fill="none"/><g fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round"><path d="M76 146 q8 14 0 28"/><path d="M86 140 q12 20 0 40"/></g>`,
+h:GR+`<rect x="112" y="152" width="150" height="10" rx="4" fill="${W}"/><path d="M128 162 v20 M246 162 v20" stroke="${W}" stroke-width="6"/>`
++L(W,13,"186,64 186,106","186,74 152,70 128,78","186,74 220,70 244,78","186,106 188,128 188,150","186,106 208,120 228,110")+HD(186,46,12,W)
++L("rgba(255,255,255,.85)",12,"62,84 62,126","62,92 76,68 82,40","62,92 50,118","62,126 54,178","62,126 72,178")+HD(62,68,11,"rgba(255,255,255,.85)")
++`<path d="M82 38 L112 46 L82 58Z" fill="${Y}"/>`
++`<circle cx="284" cy="38" r="13" fill="${Y}"/><g stroke="${Y}" stroke-width="4" stroke-linecap="round"><path d="M284 14v-6M284 62v6M260 38h-6M308 38h6M267 21l-4-4M301 55l4 4M301 21l4-4M267 55l-4 4"/></g>`,
+o:GR+`<ellipse cx="160" cy="180" rx="56" ry="5" fill="rgba(0,0,0,.18)"/>`
++`<circle cx="150" cy="140" r="36" fill="none" stroke="${W}" stroke-width="7"/><g stroke="rgba(255,255,255,.6)" stroke-width="2.5"><path d="M150 106v68M116 140h68M126 116l48 48M174 116l-48 48"/></g><circle cx="150" cy="140" r="6" fill="${W}"/><circle cx="206" cy="170" r="9" fill="none" stroke="${W}" stroke-width="5"/>`
++L(W,7,"128,120 192,120 206,162","130,120 124,82")
++L(W,13,"146,66 140,114","140,116 190,118 198,152","146,74 180,94 210,108","146,74 132,98 138,116")+HD(150,48,12,W)
++`<circle cx="226" cy="114" r="8" fill="${Y}"/><path d="M234 120 Q262 128 268 158" stroke="${W}" stroke-width="3" stroke-dasharray="5 6" fill="none"/>`
++`<circle cx="276" cy="172" r="10" fill="${Y}"/><circle cx="302" cy="166" r="10" fill="#7fb6ff"/><circle cx="292" cy="176" r="6" fill="${W}"/>`,
+i:GR+`<ellipse cx="84" cy="172" rx="30" ry="9" fill="none" stroke="${Y}" stroke-width="5"/><ellipse cx="150" cy="172" rx="30" ry="9" fill="none" stroke="${W}" stroke-width="5"/><ellipse cx="216" cy="172" rx="30" ry="9" fill="none" stroke="#ff9fc4" stroke-width="5"/>`
++L(W,12,"150,74 150,108","150,82 132,62 126,44","150,82 168,62 174,44","150,108 138,124 146,140","150,108 162,124 156,140")+HD(150,58,11,W)
++L("rgba(255,255,255,.85)",11,"272,88 268,126","272,96 254,88 240,70","272,96 286,114","268,126 260,176","268,126 282,176")+HD(274,72,10,"rgba(255,255,255,.85)")
++`<rect x="222" y="50" width="16" height="12" rx="3" fill="${Y}" transform="rotate(-20 230 56)"/>`
++`<g fill="${Y}"><path d="M40 40 l5 10 11 2 -8 8 2 11 -10-5 -10 5 2-11 -8-8 11-2z"/><path d="M84 22 l3 6 7 1 -5 5 1 7 -6-3 -6 3 1-7 -5-5 7-1z"/></g>`,
+a:GR+[40,100,160,220].map((x,n)=>`<rect x="${x}" y="12" width="50" height="42" rx="9" fill="${n?W:Y}"/>`).join("")
++`<circle cx="65" cy="33" r="10" fill="none" stroke="${K}" stroke-width="3"/><path d="M60 33l4 4 7-8" stroke="${K}" stroke-width="3" fill="none"/><path d="M110 46 q15-30 30 0" stroke="${K}" stroke-width="4" fill="none"/><g fill="${K}"><ellipse cx="177" cy="40" rx="4" ry="6"/><ellipse cx="190" cy="28" rx="4" ry="6"/></g><circle cx="245" cy="33" r="10" fill="#ff9fc4"/>`
++[70,100,130,160,190,220,250].map((x,n)=>`<ellipse cx="${x}" cy="${n%2?166:174}" rx="6" ry="4" fill="rgba(255,255,255,.55)"/>`).join("")
++L(W,11,"196,108 194,140","196,114 182,130","196,114 210,128","194,140 186,170","194,140 204,170")+HD(197,94,10,W)
++L("rgba(255,255,255,.85)",13,"112,80 112,130","112,88 130,74 142,60","112,88 102,114","112,130 102,176","112,130 122,176")+HD(112,62,12,"rgba(255,255,255,.85)")
++`<circle cx="284" cy="134" r="20" fill="${W}"/><path d="M284 134 L284 114 A20 20 0 0 1 302 142 Z" fill="${Y}"/>`};
+const G={
+v:{slug:"zrenie",n:"Нарушения зрения",s:"Слепые и слабовидящие, классы B1–B3",c:"var(--v)",
+ f:["Опора на слух, осязание и кинестетические ощущения","Снижены пространственная ориентировка, равновесие и скорость","Противопоказаны резкие наклоны и прыжки при высокой миопии и угрозе отслойки сетчатки"]},
+h:{slug:"sluh",n:"Нарушения слуха",s:"Глухие и слабослышащие",c:"var(--h)",
+ f:["Основной канал восприятия: зрение","Часто страдает вестибулярная функция: равновесие и координация","Нужны зрительные сигналы, жест, дактиль, запись терминов"]},
+o:{slug:"oda",n:"Поражения ОДА",s:"ДЦП, спинальные поражения, ампутации",c:"var(--o)",
+ f:["Показ из того же исходного положения, что у обучающегося","Контроль тонуса, позы и патологических рефлексов","При поражении выше Th6 риск автономной дисрефлексии"]},
+i:{slug:"intellekt",n:"Интеллектуальные нарушения",s:"Лёгкая и умеренная умственная отсталость",c:"var(--i)",
+ f:["Замедленное усвоение, нужна многократная повторяемость","Сниженная точность движений, ориентировка, ритм","Короткие инструкции, наглядный показ, игровая форма, похвала сразу после выполнения"]},
+a:{slug:"ras",n:"Расстройства аутистического спектра",s:"РАС у детей и подростков",c:"var(--a)",
+ f:["Предсказуемость: визуальное расписание и одинаковые ритуалы","Сенсорная чувствительность к шуму, свету, прикосновению","Подсказки с постепенным угасанием, подкрепление, тьютор рядом"]}};
+const KEYS=["v","h","o","i","a"];const BYSLUG=Object.fromEntries(KEYS.map(k=>[G[k].slug,k]));
+
+const BOOKS=[
+{g:["v","h","o","i","a"],y:2025,t:"Учебник",r:"Литош Н.Л. Адаптивная физическая культура для детей с нарушениями в развитии: учебник для СПО. М.: Юрайт, 2025. 156 с. ISBN 978-5-534-13349-3.",s:"Психолого-педагогическая характеристика детей с нарушениями развития и содержание АФК для каждой группы: зрение, слух, речь, интеллект, РАС, ДЦП. Входит в списки литературы российских вузов по АФК."},
+{g:["v","h","o","i","a"],y:2025,t:"Учебник",r:"Рипа М.Д. Методы лечебной и адаптивной физической культуры: учебник. М.: Юрайт, 2025. 181 с. ISBN 978-5-534-16756-6.",s:"Методы, средства и формы ЛФК и АФК, дозирование нагрузки, контроль. Пригодится при подготовке к практическим занятиям и составлении индивидуальных программ."},
+{g:["v","h","o","i","a"],y:2024,t:"Учебник",r:"Федякин А.А. Теория и организация адаптивной физической культуры: учебник. 2-е изд., испр. СПб.: Лань, 2024. 212 с.",s:"Программно-нормативное обеспечение занятий, средства АФК и их влияние на организм, организация контроля и самоконтроля. Подходит для вводного модуля курсов ПК."},
+{g:["i"],y:2021,t:"Методические рекомендации",r:"Евсеев С.П. Адаптивный спорт: спорт лиц с интеллектуальными нарушениями: методические рекомендации. М.: ФЦПСР Минспорта России, 2021.",s:"Организация подготовки спортсменов с интеллектуальными нарушениями, классификация, виды спорта и особенности тренировочного процесса."},
+{g:["i"],y:2022,t:"Программа",r:"Комплект примерных рабочих программ по адаптивной физической культуре для обучающихся с умственной отсталостью (интеллектуальными нарушениями). М., 2022. Одобрен ФУМО по общему образованию, протокол № 7/22 от 29.09.2022.",s:"Две программы: для лёгкой умственной отсталости (вариант 1) и для умеренной, тяжёлой, глубокой отсталости и множественных нарушений (вариант 2, СИПР). Образец для составления рабочих программ и КТП в спецшколах."},
+{g:["h"],y:2024,t:"Пособие",r:"Беляева О.Л. Физическое воспитание дошкольников с нарушенным слухом: учебно-методическое пособие. Красноярск, 2024. 214 с. ISBN 978-5-907558-96-0.",s:"Теория и практика физического воспитания дошкольников с нарушением слуха: задачи, средства, планирование, примеры занятий. Для вузов и практикующих педагогов."},
+{g:["a"],y:2023,t:"Статья",r:"Соловьева М.В., Давыдов Д.В., Мовчан А.А., Чжан Дж. Проблема оценки эффективности программ физического развития детей с РАС. Пример реализации программы интенсивных двигательных занятий «Аут Фитнес» // Аутизм и нарушения развития. 2023. Т. 21, № 4. С. 15–25.",s:"Описание программы интенсивных двигательных занятий и способов оценки её эффективности у детей с РАС. Полезна при подборе диагностических методик для исследования."},
+{g:["a"],y:2023,t:"Статья",r:"Волошина Л.Н., Галимская О.Г., Панасенко К.Е., Шинкарева Л.В. Оценка двигательного развития детей с расстройствами аутистического спектра // Физическая культура. Спорт. Туризм. Двигательная рекреация. 2023. Т. 8, № 1. С. 77–82.",s:"Подходы к диагностике двигательного развития при РАС; опора для раздела «Тестирование»."},
+{g:["v","h","o","i","a"],y:2026,t:"Зарубежное",r:"Roth K., Bittner M., Foster E., Pyfer J., Zittel L. Principles and Methods of Adapted Physical Education: An Evidence-Based Pedagogical Approach. 13th ed. Champaign: Human Kinetics, 2026. 408 p.",s:"Новейшее издание. Индивидуальная программа, универсальный дизайн, позитивная поддержка поведения. Отдельные главы по интеллектуальным нарушениям, РАС, нарушениям слуха, зрения и слепоглухоте, физическим нарушениям."},
+{g:["v","h","o","i","a"],y:2022,t:"Зарубежное",r:"Winnick J.P., Porretta D.L. (eds.) Adapted Physical Education and Sport. 7th ed. Champaign: Human Kinetics, 2022. 648 p. ISBN 978-1-4925-9802-2.",s:"Ведущий учебник по адаптивному физическому воспитанию и спорту: индивидуальные программы, главы по каждой нозологии, адаптивный спорт, тесты Brockport. Издательство анонсировало 8-е издание (редакторы Winnick, Porretta, Lieberman) с датой 2027 года, оно готовится к выпуску."},
+{g:["v","h","o","i","a"],y:2024,t:"Зарубежное",r:"Leitschuh C.A., Johnson M. Adapted Physical Activity Across the Life Span. Champaign: Human Kinetics, 2024. 352 p.",s:"Вводный учебник по методике адаптивной двигательной активности на всех этапах жизни, от раннего детства до взрослого возраста; удобен для междисциплинарных групп."},
+{g:["v"],y:2025,t:"Зарубежное",r:"Lieberman L.J., Beach P., Ponchillia P.E. Physical Education and Sports for People with Visual Impairments and DeafBlindness: Foundations of Instruction. 2nd ed. Louisville: APH Press, 2025.",s:"Пошаговая методика обучения двигательным навыкам слепых, слабовидящих и слепоглухих; голбол, бип-бейсбол, футбол слепых, рекреационные виды."},
+{g:["v","h","o","i","a"],y:2021,t:"Зарубежное",r:"Lieberman L.J., Grenier M., Brian A., Arndt K. Universal Design for Learning in Physical Education. Champaign: Human Kinetics, 2021. 216 p.",s:"Универсальный дизайн обучения на уроке физической культуры и шкала оценки инклюзии LIRSPE из 28 пунктов. Основа модуля «Инклюзивный урок»."}
+];
+const CLASSIC=[
+"Шапкова Л.В. (ред.) Частные методики адаптивной физической культуры: учебник. М.: Советский спорт, 2009.",
+"Евсеев С.П. (ред.) Теория и организация адаптивной физической культуры: учебник. М.: Спорт, 2016.",
+"Курдыбайло С.Ф., Евсеев С.П., Герасимова Г.В. Врачебный контроль в адаптивной физической культуре. М.: Советский спорт, 2003.",
+"Байкина Н.Г., Сермеев Б.В. Физическое воспитание в школе глухих и слабослышащих. М.: Советский спорт, 1991.",
+"Winnick J.P., Short F.X. The Brockport Physical Fitness Test Manual. 2nd ed. Human Kinetics, 2014."];
+
+const SC={
+v:{t:"Ориентирование и бег с лидером",who:"Слабовидящие и незрячие, 12–15 лет, 8–10 человек",tasks:["Обучить бегу с лидером на связке и ориентированию по звуку","Развивать слуховую и тактильную ориентировку, равновесие","Воспитывать доверие к партнёру и самостоятельность"],inv:"Связки 50 см, звуковые маяки, озвученный мяч для голбола, контрастная жёлтая разметка, маты у стен.",steps:[["10 мин","Подготовительная часть","Построение по звуковому сигналу, обход зала с рукой на стене, тактильное знакомство с ориентирами, ходьба в разном темпе по хлопкам."],["7 мин","Разминка","ОРУ с проговариванием счёта; стойка на одной ноге с опорой на партнёра, затем без опоры."],["18 мин","Основная часть","Бег в паре на связке с командами лидера «поворот», «стоп», «финиш». Эстафета к звуковому маяку. Элементы голбола: перекат мяча и приём лёжа."],["10 мин","Заключительная часть","Дыхательные упражнения, игра «Где звенит?», устная обратная связь каждому."]],demo:"Показ «рука в руке»: педагог проводит движение конечностями обучающегося. Словесная инструкция с указанием направлений относительно тела. Для слабовидящих крупный показ на контрастном фоне.",safe:"Исключить прыжки, наклоны головы ниже пояса и натуживание при высокой миопии, глаукоме, угрозе отслойки сетчатки. Зал без выступающих предметов."},
+h:{t:"Равновесие и координация в игровой форме",who:"Глухие и слабослышащие, 10–13 лет, 12–15 человек",tasks:["Совершенствовать статическое и динамическое равновесие","Развивать ритм и точность движений по зрительным сигналам","Пополнять словарь спортивных терминов"],inv:"Флажки двух цветов, сигнальные карточки, гимнастическая скамья, балансировочные подушки, обручи, мячи.",steps:[["8 мин","Подготовительная часть","Построение по поднятой руке, тема на карточке со словом и жестом; ходьба и бег со сменой направления по взмаху флажка."],["8 мин","Разминка","ОРУ зеркальным показом; упражнения с закрытыми глазами только с опорой и страховкой."],["21 мин","Основная часть","Четыре станции: ходьба по скамье с мячом; стойка на подушке; прыжки в обручи в ритме мигания света; передачи по цветовому сигналу. Смена по красной карточке."],["8 мин","Заключительная часть","Игра «Замри» по зрительному сигналу, расслабление; обучающиеся показывают жестом самое трудное задание."]],demo:"Педагог стоит лицом к группе и к свету, рот открыт для чтения с губ. Термин сопровождается жестом, дактилем и записью. Инструкция до начала движения, во время движения только зрительные сигналы.",safe:"Слуховые аппараты и импланты снимать при контактных играх по согласованию с родителями; страховка при упражнениях на равновесие; исключить удары по голове."},
+o:{t:"Бочча и сила верхних конечностей",who:"ДЦП и спинальные поражения, в том числе на колясках, 14–17 лет, 6–8 человек",tasks:["Обучить броску мяча бочча с точностью на 3–6 м","Развивать силу и выносливость мышц рук и туловища","Формировать навык передвижения на коляске"],inv:"Комплекты бочча, рампы для класса BC3, эспандеры, мягкие мячи разного веса, конусы, маты.",steps:[["10 мин","Подготовительная часть","Проверка самочувствия и посадки, дыхательные упражнения, расслабление спастичных мышц: потряхивания кистей, медленные вращения плеч."],["10 мин","Разминка","Эспандер сидя: тяга к груди, разведение рук без рывков; передвижение на коляске змейкой."],["18 мин","Основная часть","Бочча: бросок снизу и сверху, попадание в зону, игра в парах. При выраженных нарушениях рампа и помощник, действующий только по команде игрока."],["7 мин","Заключительная часть","Растягивание, профилактика пролежней: смена позы, отжимание на руках в коляске; обсуждение игры."]],demo:"Показ из того же положения, что у обучающегося: сидя на стуле или в коляске. Пассивно-активное выполнение с помощью педагога, затем самостоятельно; зеркало для контроля осанки.",safe:"Избегать резких поворотов головы, вызывающих тонические рефлексы. При поражении выше Th6 следить за признаками дисрефлексии: головная боль, покраснение лица, потливость."},
+i:{t:"Основные движения и ориентировка в пространстве",who:"Обучающиеся с лёгкой умственной отсталостью, 9–12 лет, 10–12 человек (вариант 1)",tasks:["Закрепить ходьбу, бег и прыжки с точным выполнением по сигналу","Развивать ориентировку в пространстве, ритм и точность движений","Учить выполнять инструкцию из двух шагов и действовать в команде"],inv:"Цветные конусы и обручи, разметочные «следы», мячи двух размеров, мешочки с песком, карточки-пиктограммы, бубен.",steps:[["8 мин","Подготовительная часть","Построение по ориентиру на полу, приветствие одинаковой фразой. Ходьба по «следам», ходьба и бег под удары бубна; смена движения по поднятой карточке."],["7 мин","Разминка","ОРУ с предметом (мяч) по показу педагога и ученика-образца; каждое упражнение 6–8 раз в медленном темпе."],["22 мин","Основная часть","Полоса из трёх заданий с одинаковым порядком: прыжки из обруча в обруч, пролезание под дугой, метание мешочка в цель. Сначала проход с педагогом, затем самостоятельно. Подвижная игра «Найди свой цвет»."],["8 мин","Заключительная часть","Ходьба с дыхательными упражнениями, игра на внимание «Делай как я», похвала каждому за конкретное действие."]],demo:"Одно действие на одну инструкцию, слова короткие и неизменные. Наглядный показ педагогом и сверстником, затем совместное выполнение «вместе со мной». Пиктограмма для каждого задания полосы.",safe:"Учесть сопутствующие нарушения (эпилептический синдром, пороки сердца, нарушения зрения), исключить упражнения с задержкой дыхания при судорожной готовности. Чёткая страховка на полосе препятствий."},
+a:{t:"Структурированное занятие по станциям",who:"Дети с РАС, 7–11 лет, 4–6 человек с тьюторами",tasks:["Формировать навык выполнять последовательность из 4 заданий по визуальному расписанию","Развивать координацию, ловкость, навыки работы с мячом","Учить ждать очереди и переходить между заданиями"],inv:"Визуальное расписание с пиктограммами, визуальный таймер, коврики-метки, туннель, мячи, мешочки, наушники с шумоподавлением, зона отдыха.",steps:[["7 мин","Подготовительная часть","Одинаковый ритуал: вход, своё место на коврике, просмотр расписания, короткое приветствие."],["7 мин","Разминка","Одинаковый набор движений под спокойную музыку; тьюторы повторяют рядом с детьми."],["22 мин","Основная часть","Четыре станции по 5 минут: туннель, метание мешочков в обруч, ходьба по дорожке-следам, передача мяча с тьютором. Переход по сигналу таймера, ребёнок снимает карточку выполненной станции; подкрепление сразу после выполнения."],["9 мин","Заключительная часть","Зона отдыха, глубокое давление мягким матом по согласию, дыхание; отметка «всё сделано» в расписании."]],demo:"Минимум слов: одно действие, одна фраза. Видео-моделирование до занятия, показ сверстником. Иерархия подсказок от физической к жестовой и визуальной с постепенным угасанием.",safe:"Снизить сенсорную нагрузку: без свистка и громкой музыки, мягкий свет. План действий при перегрузке и место для отдыха; учёт возможного эпилептического синдрома."}};
+
+const SCX={
+v:[
+{t:"Голбол: основы игры",who:"Слабовидящие и незрячие, 12–16 лет, 6–9 человек",tasks:["Обучить защитной стойке и приёму мяча в положении лёжа на боку","Обучить броску мяча низом с ориентацией по тактильной разметке","Развивать слуховую локализацию мяча и быстроту реакции"],inv:"Мячи для голбола со звуком, светонепроницаемые очки, наколенники и налокотники, тактильная разметка (верёвка под лентой), ворота или конусы.",steps:[["10 мин","Подготовительная часть","Знакомство с площадкой: игроки ощупывают тактильные линии, ворота, ориентируются по ним. Ходьба и бег приставными шагами вдоль линии, ОРУ в парах."],["8 мин","Разминка","Упражнения на гибкость тазобедренных суставов, перекаты на бок, выход в защитную стойку по команде «мяч»."],["20 мин","Основная часть","Приём катящегося мяча по одному: педагог прокатывает мяч, игрок определяет направление по звуку и ложится на пути мяча. Бросок мяча низом в парах через площадку. Учебная игра 3×3 по 3 минуты с соблюдением тишины."],["7 мин","Заключительная часть","Растягивание, дыхательные упражнения. Каждый называет, по какому звуку определил направление мяча."]],demo:"Тактильный показ защитной стойки: обучающийся ощупывает позу педагога, затем педагог корректирует его позу руками. Траектория броска объясняется по разметке: «бросай вдоль линии от колена».",safe:"На площадке тишина во время розыгрыша. Защитные наколенники и налокотники обязательны. Очки надевают все игроки, включая слабовидящих, чтобы уравнять условия."},
+{t:"Профилактика нарушений осанки и плоскостопия",who:"Слабовидящие, 8–11 лет, 10–12 человек",tasks:["Формировать навык правильной осанки и тактильный контроль положения тела","Укреплять мышцы спины, брюшного пресса и свода стопы","Развивать равновесие при ходьбе по разным покрытиям"],inv:"Гимнастические палки, коврики, массажные дорожки, мешочки с песком, мячи-ёжики, стена без выступов.",steps:[["8 мин","Подготовительная часть","Проверка осанки у стены: затылок, лопатки, ягодицы и пятки касаются стены, обучающиеся запоминают ощущение. Ходьба по массажной дорожке на носках, пятках, внешней стороне стопы."],["10 мин","Разминка","ОРУ с гимнастической палкой: палка за спиной на локтевых сгибах, наклоны и повороты в медленном темпе."],["20 мин","Основная часть","Упражнения лёжа на коврике: «лодочка», «рыбка», поочерёдный подъём ног. Упражнения для стоп: захват мешочка пальцами, перекатывание мяча-ёжика. Ходьба с мешочком на голове вдоль стены."],["7 мин","Заключительная часть","Повторная проверка осанки у стены, расслабление лёжа, дыхательные упражнения."]],demo:"Крупный показ на контрастном фоне, педагог поворачивается боком, чтобы был виден профиль. Тактильная коррекция: педагог касается лопаток или поясницы обучающегося.",safe:"Исключить наклоны головы ниже пояса и упражнения с натуживанием при миопии высокой степени. Темп медленный, без рывков."},
+{t:"Плавание: освоение воды и скольжение",who:"Незрячие и слабовидящие, 9–12 лет, 4–6 человек, в бассейне",tasks:["Формировать уверенное поведение в воде и навык выдоха в воду","Обучить скольжению на груди и на спине","Развивать ориентировку по бортику и дорожке"],inv:"Разделительные дорожки, плавательные доски, нудлы, тактильные маркеры на бортике, свисток и голосовые сигналы, тэппер (палка с мягким наконечником для сигнала о стенке).",steps:[["10 мин","На суше","Знакомство с маршрутом от раздевалки до бортика по тактильным ориентирам, имитация гребковых движений, дыхательные упражнения."],["10 мин","Освоение воды","Вход в воду по лестнице, передвижение вдоль бортика, погружение с выдохом в воду 10 раз."],["18 мин","Основная часть","Скольжение на груди с доской к педагогу, стоящему на расстоянии 3–5 м и подающему голосовой сигнал. Скольжение на спине с поддержкой. Обучение касанию дорожки как ориентира прямолинейного движения."],["7 мин","Заключительная часть","Свободное плавание вдоль бортика, игра «Найди голос», выход из воды по сигналу."]],demo:"Показ движений руками обучающегося на суше («рука в руке»), в воде педагог поддерживает и направляет. При подплывании к стенке тренер касается обучающегося тэппером.",safe:"Один педагог в воде на 2–3 обучающихся. Противопоказания: отслойка сетчатки, недавние операции на глазах, высокое внутриглазное давление (по заключению офтальмолога). Прыжки в воду исключены."}],
+h:[
+{t:"Бег на короткие дистанции со стартом по зрительному сигналу",who:"Глухие и слабослышащие, 13–16 лет, 10–12 человек",tasks:["Совершенствовать технику низкого старта и стартового разгона","Развивать быстроту реакции на зрительный сигнал","Обучать бегу по своей дорожке"],inv:"Стартовые колодки, флажки, стартовый световой сигнал (лампа), конусы, секундомеры.",steps:[["10 мин","Подготовительная часть","Построение, задачи на карточке. Бег трусцой, СБУ (беговые упражнения): высокое поднимание бедра, захлёст голени, многоскоки."],["8 мин","Разминка","Динамическая растяжка, упражнения на равновесие: стойка на одной ноге, ходьба по линии."],["20 мин","Основная часть","Старты из разных положений по взмаху флажка. Низкий старт по световому сигналу «внимание» (свет включён) и «марш» (свет мигает). Бег 30 м по дорожкам, 4–5 повторений с полным отдыхом. Эстафета с передачей касанием."],["7 мин","Заключительная часть","Медленный бег, растяжка. Каждый показывает жестом свой лучший старт."]],demo:"Показ низкого старта сбоку и спереди, видеозапись старта на планшете для самоанализа. Ошибки показываются педагогом в сравнении «правильно — неправильно».",safe:"Стартовый сигнал виден всем: стартующие смотрят на сигнал, а не друг на друга. Слуховые аппараты закреплены или сняты."},
+{t:"Волейбол: передача мяча сверху двумя руками",who:"Глухие и слабослышащие, 14–17 лет, 12 человек",tasks:["Обучить передаче мяча сверху двумя руками","Развивать точность и координацию движений рук и ног","Формировать взаимодействие в паре через зрительный контакт"],inv:"Волейбольные мячи, сетка, обручи-мишени на стене, карточки с жестами игровых команд.",steps:[["10 мин","Подготовительная часть","Изучение жестов игровых команд: «моя», «пас», «стоп». Перемещения приставными шагами по сигналу руки."],["8 мин","Разминка","ОРУ для кистей и пальцев, имитация передачи без мяча перед зеркалом или напротив партнёра."],["20 мин","Основная часть","Передача мяча над собой, затем в стену в обруч-мишень, затем в парах через сетку. Игра «Пионербол с передачей сверху» 6×6."],["7 мин","Заключительная часть","Упражнения на расслабление рук, анализ ошибок по карточкам «правильно — неправильно»."]],demo:"Педагог показывает положение рук над лбом, затем то же делает ученик-образец. Используется замедленное видео. Перед игрой каждая команда объясняется жестом и надписью.",safe:"Перед игрой договориться о знаке остановки. Исключить удары мячом по голове: при кохлеарном импланте занятие волейболом только с разрешения сурдолога."},
+{t:"Ритмика: движение под ритм вибрации и света",who:"Глухие и слабослышащие, 8–10 лет, 10–12 человек",tasks:["Формировать чувство ритма через вибрационное и зрительное восприятие","Развивать координацию и пространственную ориентировку","Развивать речевое дыхание и проговаривание ритма"],inv:"Барабан, деревянный пол или помост для передачи вибрации, мигающая лампа, ленты, бубны.",steps:[["8 мин","Подготовительная часть","Дети стоят босиком на помосте, ощущают удары барабана ногами. Ходьба в такт ударам, остановка при паузе."],["10 мин","Разминка","Хлопки и притопы в ритме мигания лампы, медленно и быстро."],["20 мин","Основная часть","Ритмические рисунки из 2–4 ударов: повторить хлопками, шагами, прыжками. Перестроения в круг и в колонну по сигналу. Танцевальная композиция с лентами под барабан."],["7 мин","Заключительная часть","Упражнения на расслабление и дыхание, проговаривание «та-та-ти-ти» вместе с движением."]],demo:"Педагог показывает ритм хлопками перед группой, дублирует его светом. Дети, хорошо чувствующие ритм, становятся ведущими.",safe:"При головокружении исключить вращения. Громкость барабана умеренная для детей со слуховыми аппаратами."}],
+o:[
+{t:"Плавание и упражнения в воде при ДЦП",who:"Дети с ДЦП (спастическая диплегия), 10–14 лет, 3–4 человека с инструкторами",tasks:["Снизить мышечный тонус в тёплой воде","Обучить удержанию на воде и скольжению с поддерживающими средствами","Увеличить подвижность тазобедренных и коленных суставов"],inv:"Бассейн с подъёмником или пологим входом, вода 30–32 °C, нудлы, поясные поплавки, плавательные доски, игрушки.",steps:[["10 мин","Вход и адаптация","Вход в воду с помощью подъёмника или инструктора. Лёжа на спине с поддержкой под затылок и таз, покачивание для расслабления."],["10 мин","Разминка в воде","Ходьба в воде с поддержкой, разведение и сведение ног, сгибание и разгибание в суставах в медленном темпе."],["15 мин","Основная часть","Удержание на воде с нудлом лёжа на спине, работа ногами «велосипед». Скольжение на груди с доской на 2–3 м к инструктору. Игры с игрушками на воде."],["10 мин","Заключительная часть","Расслабление лёжа на спине, выход из воды, отдых и согревание."]],demo:"Пассивно-активный метод: инструктор выполняет движение конечностями ребёнка, затем просит повторить самостоятельно. Показ на суше перед входом в воду.",safe:"Инструктор в воде на каждого ребёнка с выраженными нарушениями. Противопоказаны неконтролируемые эпилептические приступы, кожные заболевания, недержание без средств гигиены. Контроль переохлаждения."},
+{t:"Волейбол сидя: перемещения и передачи",who:"Обучающиеся с ампутациями, лёгкими формами ДЦП и другими поражениями нижних конечностей, 14–18 лет, 8–12 человек",tasks:["Обучить перемещениям сидя на площадке в разных направлениях","Обучить передаче мяча сверху и снизу из положения сидя","Развивать силу мышц плечевого пояса и корпуса"],inv:"Площадка 10×6 м, сетка на высоте 1,05–1,15 м, волейбольные мячи, коврики.",steps:[["10 мин","Подготовительная часть","Перемещения сидя вперёд, назад, в стороны с опорой на руки, эстафеты сидя."],["8 мин","Разминка","ОРУ для плечевого пояса, упражнения для мышц корпуса сидя, передачи мяча над собой."],["20 мин","Основная часть","Передачи сверху и снизу в парах сидя, затем через сетку. Приём мяча с перемещением. Учебная игра 4×4 по упрощённым правилам."],["7 мин","Заключительная часть","Растяжка плечевого пояса и спины, анализ игры."]],demo:"Педагог показывает перемещения и передачи сидя на полу, как и обучающиеся. Используется показ сверстником с опытом игры.",safe:"Ягодицы касаются пола при ударе по мячу (правило вида). Контроль состояния кожи культи и ягодиц, использование ковриков при обучении."},
+{t:"Управление коляской и элементы баскетбола на колясках",who:"Пользователи активных колясок, 12–17 лет, 6–8 человек",tasks:["Совершенствовать технику разгона, торможения и поворотов","Обучить ведению мяча с одновременным передвижением на коляске","Развивать выносливость мышц верхних конечностей"],inv:"Активные коляски, конусы, баскетбольные мячи, кольцо на стандартной высоте или пониженное, перчатки.",steps:[["10 мин","Подготовительная часть","Проверка колясок, тормозов и ремней. Езда по кругу, разгоны и торможения по сигналу."],["8 мин","Разминка","Змейка между конусами, развороты на месте, езда назад."],["20 мин","Основная часть","Ведение мяча: мяч на коленях, два толчка колёс и удар мяча о пол. Передачи в парах. Броски по кольцу с близкого расстояния. Игра «Пятнашки на колясках»."],["7 мин","Заключительная часть","Растягивание мышц груди и плеч, отжимания на руках в коляске для профилактики пролежней."]],demo:"Педагог показывает приёмы, сидя в коляске. Разбиение навыка на элементы: толчок, удар мяча, повторный толчок.",safe:"Обучить безопасному падению и возвращению в коляску. Перчатки для защиты рук. При поражении выше Th6 контроль самочувствия и признаков дисрефлексии."}],
+i:[
+{t:"Подвижные игры с мячом: бросок и ловля",who:"Обучающиеся с умеренной умственной отсталостью, 8–12 лет, 6–8 человек",tasks:["Формировать навык броска и ловли мяча двумя руками","Развивать зрительно-моторную координацию","Учить действовать по очереди и по сигналу"],inv:"Мячи разного размера и цвета, обручи, корзина, карточки-пиктограммы «бросай», «лови», «жди».",steps:[["8 мин","Подготовительная часть","Ритуал приветствия, ходьба по кругу с мячом в руках, передача мяча соседу по кругу."],["7 мин","Разминка","ОРУ с мячом: поднять вверх, опустить, прокатить вокруг себя, по показу педагога."],["22 мин","Основная часть","Бросок мяча в корзину с 1–2 м. Ловля мяча, брошенного педагогом с отскоком от пола. Игра «Мяч соседу» в кругу. Игра «Попади в обруч» командами."],["8 мин","Заключительная часть","Игра малой подвижности «Найди мяч», похвала каждому, ритуал прощания."]],demo:"Совместное выполнение «делай со мной»: педагог стоит за спиной обучающегося и выполняет бросок его руками. Затем показ сверстником и самостоятельная попытка.",safe:"Мягкие мячи, достаточное расстояние между парами. Учесть сопутствующие нарушения зрения и координации."},
+{t:"Ритмика и музыкально-ритмические упражнения",who:"Обучающиеся с лёгкой умственной отсталостью, 7–9 лет, 10–12 человек",tasks:["Развивать чувство ритма и согласованность движений с музыкой","Формировать умение выполнять перестроения","Развивать внимание и слуховое восприятие"],inv:"Бубен, музыкальная колонка, цветные ленты, флажки, разметка кругов на полу.",steps:[["7 мин","Подготовительная часть","Ходьба под марш, остановка при паузе в музыке, ходьба с высоким подниманием колен."],["8 мин","Разминка","Танцевальные движения руками и ногами по показу, хлопки в такт."],["22 мин","Основная часть","Перестроения из колонны в круг и в пары по цветным меткам. Упражнения с лентами под музыку разного темпа. Музыкальная игра «Делай как я» с ведущим."],["8 мин","Заключительная часть","Спокойная ходьба, дыхательные упражнения, похвала."]],demo:"Педагог выполняет движения вместе с детьми, проговаривает счёт. Сложные движения разбиваются на части и разучиваются по одной.",safe:"Пространство без препятствий, достаточная дистанция при перестроениях. Учитывать эпилептический синдром: исключить мигающий свет."},
+{t:"Объединённый мини-футбол",who:"Подростки 13–17 лет с интеллектуальными нарушениями и их сверстники-партнёры, 10–12 человек",tasks:["Совершенствовать ведение мяча, передачу и удар по воротам","Формировать умение играть в команде с партнёрами","Воспитывать уважение к сопернику и соблюдение правил"],inv:"Футбольные мячи, конусы, ворота, манишки двух цветов.",steps:[["10 мин","Подготовительная часть","Формирование смешанных команд, объяснение правил. Бег с изменением направления, игровые упражнения."],["8 мин","Разминка","Ведение мяча между конусами, передачи в парах «спортсмен — партнёр»."],["20 мин","Основная часть","Удары по воротам с места и после ведения. Игра 4×4 в два тайма по 8 минут по правилам Специальной Олимпиады."],["7 мин","Заключительная часть","Растяжка, общий круг, награждение каждой команды."]],demo:"Показ педагогом и партнёром, короткие правила на карточках с пиктограммами. Партнёр подсказывает действие жестом и словом.",safe:"Партнёры обучены не доминировать в игре. Подкатов нет, игра без грубого контакта. При синдроме Дауна исключить игру головой."}],
+a:[
+{t:"Сенсорно-двигательное занятие с проприоцептивной нагрузкой",who:"Дети с РАС, 5–8 лет, 2–3 ребёнка с тьюторами",tasks:["Обеспечить проприоцептивную и вестибулярную стимуляцию для саморегуляции","Развивать планирование движений","Учить выполнять задания по визуальному расписанию"],inv:"Утяжелённые мешочки, большие мягкие модули, туннель, балансировочная доска, батут с поручнем, визуальное расписание.",steps:[["7 мин","Подготовительная часть","Ритуал начала, расписание из 4 карточек. Ходьба по дорожке-следам."],["8 мин","Разминка","«Тачка», ползание по-медвежьи, перенос утяжелённого мешочка."],["22 мин","Основная часть","Полоса: пролезть через туннель, взобраться на модуль, прыжки на батуте 10 раз с поручнем, ходьба по балансировочной доске. 3–4 круга, после каждого снятие карточки."],["8 мин","Заключительная часть","Глубокое давление мягким матом по согласию ребёнка, дыхание, ритуал окончания."]],demo:"Видеомоделирование перед занятием, физическая подсказка тьютора с постепенным угасанием, визуальная карточка над каждой станцией.",safe:"Батут только с поручнем и под контролем тьютора. Прекратить стимуляцию при признаках перегрузки. Учитывать эпилептический синдром."},
+{t:"Игры с мячом в паре: совместное внимание и очерёдность",who:"Дети с РАС, 8–12 лет, 4 ребёнка с тьюторами",tasks:["Формировать навык передачи и ловли мяча в паре","Развивать совместное внимание и ожидание очереди","Учить простым социальным действиям: позвать по имени, посмотреть на партнёра"],inv:"Мячи разного веса и текстуры, карточки «моя очередь», визуальный таймер, коврики-метки для пары.",steps:[["7 мин","Подготовительная часть","Ритуал начала, каждый встаёт на свой коврик-метку. Расписание занятия."],["7 мин","Разминка","Одинаковый набор движений, прокатывание мяча вокруг себя."],["22 мин","Основная часть","Прокатывание мяча партнёру по полу, затем передача с отскоком, затем бросок. Перед передачей ребёнок называет имя партнёра или смотрит на него. Карточка «моя очередь» переходит вместе с мячом. Игра «Мяч в корзину по очереди»."],["9 мин","Заключительная часть","Отдых, похвала каждой паре, ритуал окончания."]],demo:"Тьютор моделирует действие, затем подсказывает рукой. Подкрепление сразу после передачи: похвала, любимый мяч.",safe:"Мягкие мячи. Без громких звуков и неожиданных бросков. Ребёнок может уйти в зону отдыха."},
+{t:"Подготовка к инклюзивному уроку: совместная разминка с классом",who:"Ребёнок с РАС и тьютор вместе с классом 2–4 класса, урок физической культуры",tasks:["Подготовить ребёнка к участию в общем уроке","Обеспечить участие в разминке и одном игровом задании","Сформировать у одноклассников понимание особенностей поведения"],inv:"Визуальное расписание урока, наушники с шумоподавлением, карточка «перерыв», место отдыха у стены зала.",steps:[["5 мин","До урока","Ребёнок с тьютором приходит в пустой зал заранее, просматривает расписание урока, выбирает место в строю."],["10 мин","Подготовительная часть","Участие в построении и разминке рядом с тьютором; если громко, наушники."],["20 мин","Основная часть","Участие в одном заранее разученном задании (эстафета с мячом). В остальное время индивидуальное задание на станции у стены с той же темой урока."],["10 мин","Заключительная часть","Участие в спокойной игре или выход раньше класса, чтобы избежать шума в раздевалке."]],demo:"Задание разучивается заранее на индивидуальных занятиях. В классе подсказка тьютора, визуальная карточка, показ сверстником-помощником.",safe:"Карточка «перерыв» доступна всегда. Учитель физической культуры, тьютор и родители заранее согласуют план. Свисток заменяется поднятой рукой."}]};
+
+for(const k in SCX)SC[k]=[SC[k],...SCX[k]];
+const TESTS={
+v:[["Сила кисти","Кистевая динамометрия, лучшая из 2 попыток","Без изменений"],["Сила рук","Сгибание и разгибание рук в упоре лёжа за 30 с","Тактильная проверка положения рук"],["Выносливость","Бег 600–1000 м с лидером или PACER по звуку","Связка, бег у бортика"],["Гибкость","Наклон вперёд сидя","Голосовой счёт удержания"],["Равновесие","Проба Ромберга, стойка на одной ноге, с","Для B1 с касанием опоры"],["Ориентировка","Ходьба к звуковому сигналу 10 м, отклонение, см","Для незрячих"]],
+h:[["Быстрота","Бег 30 м, старт по взмаху флажка","Зрительный старт"],["Скоростно-силовые","Прыжок в длину с места, см","Без изменений"],["Сила","Подтягивание или сгибание рук в упоре","Без изменений"],["Статическое равновесие","Стойка на одной ноге с закрытыми глазами, с","Ключевой коррекционный показатель"],["Динамическое равновесие","Ходьба по скамье 5 м на время","Страховка"],["Координация","Челночный бег 3×10 м","Сигнал смены направления жестом"]],
+o:[["Сила кисти","Динамометрия обеих рук","Учитывать сторону поражения"],["Сила рук","Жим гантели 1–2 кг сидя за 30 с; удержание тела на руках в коляске, с","Коляска на тормозе"],["Выносливость","6-минутная ходьба или передвижение на коляске, м","Разметка через 5 м"],["Подвижность","Timed Up and Go: встать, пройти 3 м, вернуться, с","Со вспомогательными средствами"],["Баланс сидя","Модифицированный тест досягаемости вперёд, см","Для пользователей колясок"],["Гибкость","Гониометрия суставов","Без насильственного растягивания"]],
+i:[["Быстрота","Бег 30 м с высокого старта","Ориентир-финиш яркого цвета, бег за педагогом при первой попытке"],["Скоростно-силовые","Прыжок в длину с места, см","Показ и пробная попытка"],["Сила","Сгибание рук в упоре от скамьи; вис на перекладине, с","Счёт вслух"],["Координация","Метание мешочка в цель с 3 м, попаданий из 5","Крупная яркая цель"],["Равновесие","Стойка на одной ноге, с; ходьба по линии 3 м","Метка на полу"],["Выносливость","6-минутный бег или ходьба, м","Бег рядом со сверстником-лидером"]],
+a:[["Двигательное развитие","TGMD-3: локомоторные навыки и навыки с мячом","Видео-моделирование, карточки"],["Координация","Ходьба по линии, стойка на одной ноге, прыжки на месте","Метка на полу"],["Выносливость","Челночный бег 20 м по визуальному сигналу или 6-минутная ходьба","Визуальный таймер"],["Сила","Прыжок в длину с места, бросок набивного мяча 1 кг","Показ сверстником"],["Поведение","Доля выполненных инструкций, время включённости","Наблюдение по чек-листу"],["Условия","Тестирование в 2–3 приёма, в знакомом зале, с тем же педагогом","Снижение тревожности"]]};
+
+const ELIG={
+v:[["IBSA, МПК","B1, B2, B3; в лёгкой атлетике T/F11–13, в плавании S11–13","B1: острота зрения хуже LogMAR 2,6. B2: LogMAR 1,5–2,6 и/или поле зрения менее 10°. B3: LogMAR 1,0–1,4 и/или поле зрения менее 40°. Оценивается лучший глаз с коррекцией."]],
+h:[["ICSD, Сурдлимпийские игры","Один класс","Средняя потеря слуха не менее 55 дБ на лучшем ухе на частотах 500, 1000 и 2000 Гц. На соревнованиях слуховые аппараты и импланты снимаются."]],
+o:[["МПК и федерации","T/F31–38 (координационные нарушения), T/F40–47, T51–54 и F51–57 (спортсмены, выступающие сидя), BC1–BC4 (бочча)","Одно из восьми подходящих нарушений (снижение мышечной силы или пассивного объёма движений, дефицит конечности, разница длины ног, низкорослость, гипертонус, атаксия, атетоз) не ниже минимального критерия вида спорта."]],
+i:[["Virtus; на Паралимпийских играх класс T/S20","II1 (нарушение интеллекта), II2 (со значительными дополнительными нарушениями)","IQ 75 и ниже, значительные ограничения адаптивного поведения, проявление до 22 лет. Паралимпийская программа: лёгкая атлетика, плавание, настольный теннис."],["Специальная Олимпиада","Деление на дивизионы по уровню результатов","Для всех уровней подготовленности, без отбора по результату."]],
+a:[["Virtus","II3 (РАС без нарушения интеллекта)","Подтверждённый диагноз РАС. Класс есть на соревнованиях Virtus, в паралимпийской программе отсутствует. При сочетании с нарушением интеллекта спортсмен выступает в классе II1."]]};
+
+const MED=[["Паралимпиада Париж-2024","летняя, 39-е место",2,3,4],["Паралимпиада Токио-2020","летняя, 52-е место",1,3,1],["Паралимпиада Милан-Кортина-2026","зимняя",1,0,1],["Сурдлимпиада Токио-2025","XXV летние игры",8,4,13],["Сурдлимпиада Кашиас-ду-Сул-2022","XXIV летние игры: 4 золота",4,null,null,29]];
+const EV=[
+["Париж-2024",["<b>Давид Дегтярёв</b>, парапауэрлифтинг, до 54 кг: золото, 188 кг. Первый в истории РК двукратный паралимпийский чемпион.","<b>Акмарал Науатбек</b>, парадзюдо: золото.","<b>Еркин Габбасов</b>, стрельба: серебро. <b>Нурдаулет Жумагали</b>, плавание: серебро. <b>Ергали Шамей</b>, парадзюдо J1, до 73 кг: серебро.","Бронза: <b>Дастан Мукашбеков</b> (лёгкая атлетика), <b>Зарина Раифова</b>, <b>Даяна Федосова</b>, <b>Журкамырза Шукурбеков</b> (парадзюдо).","В команде было 44 спортсмена, выступавших в 9 видах спорта."]],
+["Сурдлимпиада Токио-2025",["25 медалей: 8 золотых, 4 серебряные, 13 бронзовых; около 3000 участников из 81 страны.","Сурдодзюдо: 11 медалей и первое командное место. Чемпионы: Хамзе Гулама, Шадияр Куандык, Еркебулан Канафин, Амина Файзулина, мужская команда.","Вольная борьба: 1 золото, 1 серебро, 3 бронзы; греко-римская борьба: полный комплект медалей.","<b>Фаина Мейрманова</b>, прыжок в высоту: золото с рекордом Сурдлимпийских игр 1,79 м."]],
+["Зимние Паралимпийские игры",["Милан-Кортина-2026: <b>Ербол Хамитов</b>, парабиатлон, сидя: золото в гонке преследования на 4,5 км и бронза.","Казахстан завоёвывает медали третьи зимние Паралимпийские игры подряд: Александр Колядин (золото, 2018), Александр Герлиц (бронза, 2022), Ербол Хамитов (2026)."]],
+["Токио-2020 и Азиатские параигры",["Токио-2020: золото <b>Давида Дегтярёва</b> (174 кг); серебро в парадзюдо у Зарины Байбатиной, Темиржана Даулета и Ануара Сариева; бронза Нурдаулета Жумагали.","Азиатские параигры Ханчжоу-2023: 41 медаль; 131 спортсмен в 14 видах спорта."]]];
+
+const QTOP=["Общие вопросы АФК","Нарушения зрения","Нарушения слуха","Поражения ОДА","Интеллектуальные нарушения","РАС","Методика и организация урока","Параспорт и результаты РК"];
+const QB=[
+[0,"Какой вид АФК направлен на восстановление нарушенных функций?",["Адаптивный спорт","Адаптивная двигательная рекреация","Адаптивная физическая реабилитация","Адаптивное физическое воспитание"],2,"Физическая реабилитация направлена на восстановление или компенсацию утраченных функций."],
+[0,"Какой вид АФК ориентирован на достижение спортивного результата?",["Адаптивный спорт","Адаптивная физическая реабилитация","Креативные телесно-ориентированные практики","Лечебная физическая культура"],0,"Адаптивный спорт ориентирован на соревновательную деятельность и спортивный результат."],
+[0,"Кто определяет медицинскую группу обучающегося для занятий физической культурой в школе?",["Учитель физической культуры","Родители","Врач","Директор школы"],2,"Медицинскую группу определяет врач по результатам осмотра."],
+[0,"Обучающиеся специальной медицинской группы Б направляются:",["На общий урок без ограничений","На занятия ЛФК","На спортивную секцию","Освобождаются от любой двигательной активности"],1,"Группа Б занимается лечебной физической культурой."],
+[0,"Принцип, требующий опоры на сохранные функции организма, называется принципом:",["Компенсаторной направленности","Наглядности","Сознательности","Систематичности"],0,"Компенсаторная направленность предполагает опору на сохранные функции для замещения нарушенных."],
+[0,"Что означает принцип индивидуализации в АФК?",["Все выполняют одинаковое задание","Содержание и нагрузка подбираются с учётом нарушения, возраста и подготовленности","Занятия проводятся только индивидуально","Оценка по общим нормативам"],1,"Индивидуализация означает подбор средств, методов и нагрузки под конкретного обучающегося."],
+[0,"Почему в АФК результаты чаще оценивают по динамике, а не по общим нормативам?",["Так проще считать","Единых нормативов для лиц с инвалидностью нет, а исходные возможности сильно различаются","Нормативы запрещены","Динамика не важна"],1,"Сравнение с собственным исходным уровнем отражает реальный прогресс обучающегося."],
+[0,"Что обозначает аббревиатура ООП в инклюзивном образовании?",["Общая оздоровительная программа","Особые образовательные потребности","Основная общеобразовательная программа","Опорно-двигательная патология"],1,"Особые образовательные потребности; на казахском ЕБҚ (ерекше білім беру қажеттіліктері)."],
+[0,"Сигмальная шкала строит уровни подготовленности на основе:",["Максимального результата в группе","Среднего значения и стандартного отклонения","Мнения педагога","Возраста обучающегося"],1,"Границы уровней задаются как M ± 0,5σ и M ± 1,5σ."],
+[1,"Слабовидение по педагогической классификации соответствует остроте зрения на лучшем глазу с коррекцией:",["0,05–0,4","0,5–0,8","Ниже 0,01","1,0"],0,"Слабовидящими считаются лица с остротой зрения 0,05–0,4."],
+[1,"При миопии высокой степени противопоказаны:",["Плавание","Ходьба","Прыжки, натуживание и предельные отягощения","Дыхательная гимнастика"],2,"Сотрясения и повышение внутриглазного давления увеличивают риск отслойки сетчатки."],
+[1,"Двигательные стереотипии у незрячих детей (раскачивание, надавливание на глаза) называют:",["Синкинезиями","Блайндизмами","Гиперкинезами","Тиками"],1,"Блайндизмы связаны с недостатком сенсорной стимуляции."],
+[1,"Как правильно подавать инструкцию незрячему обучающемуся?",["Показать на расстоянии","Сказать «иди туда»","Указать направление относительно его тела: «правая рука вперёд»","Дать письменную инструкцию"],2,"Указание направлений относительно тела обучающегося делает инструкцию понятной без зрения."],
+[1,"Что используется в голболе для ориентации игроков на площадке?",["Цветная разметка","Тактильная разметка (верёвка под лентой)","Световые сигналы","Флажки"],1,"Линии площадки выпуклые, игроки находят их на ощупь."],
+[1,"Почему в голболе все игроки надевают светонепроницаемые очки?",["Для защиты от мяча","Чтобы уравнять условия игроков с разной степенью нарушения зрения","Это украшение формы","Из-за яркого освещения"],1,"Очки исключают преимущество спортсменов с остаточным зрением."],
+[1,"Какой вид нагрузки наиболее безопасен для выносливости при угрозе отслойки сетчатки?",["Прыжки через скакалку","Бег по пересечённой местности","Плавание и велотренажёр","Бокс"],2,"Эти виды не дают сотрясений и резких перепадов давления."],
+[1,"Что такое тэппер в плавании незрячих?",["Очки для плавания","Шест с мягким наконечником, которым тренер касается спортсмена перед стенкой","Плавательная доска","Звуковой маяк"],1,"Касание тэппером предупреждает о приближении бортика."],
+[1,"Как должен располагаться педагог при показе упражнения слабовидящим?",["Против окна","Спиной к источнику света, на контрастном фоне","В тёмной части зала","Как можно дальше от группы"],1,"Так фигура педагога освещена и хорошо видна."],
+[1,"Что обеспечивает безопасный финиш при беге незрячего на короткой дистанции?",["Финишная ленточка","Голосовой ориентир и свободное пространство с матами за финишем","Ускорение до конца зала","Остановка по свистку на середине"],1,"Обучающийся слышит, где финиш, и безопасно тормозит."],
+[2,"Какое качество чаще всего нарушено у глухих детей из-за поражения вестибулярного аппарата?",["Сила","Равновесие","Гибкость","Выносливость"],1,"Вестибулярные нарушения отражаются прежде всего на статическом и динамическом равновесии."],
+[2,"Какой метод обучения ведущий при нарушении слуха?",["Словесный","Наглядный","Метод «рука в руке»","Метод слухового сосредоточения"],1,"Основной канал восприятия — зрение, поэтому ведущими становятся показ и зрительные опоры."],
+[2,"Почему свисток не следует использовать как единственный сигнал на уроке с глухими?",["Он слишком громкий","Его не услышат обучающиеся без слуховых аппаратов","Он запрещён правилами","Он отвлекает учителя"],1,"Сигнал должен быть зрительным: флажок, свет, поднятая рука."],
+[2,"Когда объяснять упражнение глухим обучающимся?",["Во время выполнения","До начала движения, остановив группу","После окончания урока","Не объяснять, только показывать"],1,"Во время движения обучающийся не может одновременно смотреть на педагога и выполнять упражнение."],
+[2,"Как улучшить понимание речи педагога при чтении с губ?",["Говорить спиной к группе","Стоять лицом к группе при хорошем освещении лица, не закрывать рот","Говорить очень быстро","Носить маску"],1,"Обучающиеся видят артикуляцию."],
+[2,"Через что глухие дети ощущают ритм на занятиях ритмикой?",["Через музыку из колонок","Через вибрацию пола, световые сигналы и удары барабана","Только через счёт вслух","Ритм им недоступен"],1,"Вибрационное и зрительное восприятие ритма заменяет слуховое."],
+[2,"Что рекомендуется при контактных играх для детей со слуховыми аппаратами?",["Увеличить громкость","Снять аппараты по согласованию с родителями","Ничего не менять","Запретить участие в уроке"],1,"Аппарат может быть повреждён или травмировать ребёнка."],
+[2,"Каким видам нагрузки необходимо согласование с сурдологом у детей с кохлеарными имплантами?",["Ходьба","Кувырки, вращения головы и удары мячом по голове","Дыхательные упражнения","Растягивание"],1,"Удары и вращения могут повредить имплант или вызвать головокружение."],
+[2,"Минимальная потеря слуха для участия в Сурдлимпийских играх:",["25 дБ","40 дБ","55 дБ на лучшем ухе","90 дБ на худшем ухе"],2,"Средняя потеря не менее 55 дБ на лучшем ухе на частотах 500, 1000, 2000 Гц."],
+[2,"Какие показатели у глухих детей обычно близки к показателям слышащих сверстников?",["Равновесие и координация","Сила и выносливость","Пространственная ориентировка","Быстрота реакции на звук"],1,"Отставание выражено прежде всего в координации и равновесии."],
+[3,"Какая форма ДЦП встречается чаще других и характеризуется преимущественным поражением ног?",["Атонически-астатическая","Гиперкинетическая","Спастическая диплегия","Двойная гемиплегия"],2,"При спастической диплегии сильнее поражены нижние конечности."],
+[3,"Как показывать упражнение обучающемуся на коляске?",["Стоя в полный рост","Из того же исходного положения: сидя на стуле или в коляске","Только на видео","Не показывать"],1,"Обучающийся видит движение в той позе, в которой будет его выполнять."],
+[3,"Какие мышцы укрепляют при спастичности мышц-сгибателей при ДЦП?",["Спастичные сгибатели","Ослабленные антагонисты (разгибатели)","Только мышцы шеи","Никакие"],1,"Укрепление антагонистов помогает выравнивать мышечный баланс."],
+[3,"Как растягивают спастичные мышцы?",["Быстрыми пружинящими движениями","Медленно, удерживая положение 30–60 секунд","Через сильную боль","Не растягивают"],1,"Резкое растяжение усиливает спастичность."],
+[3,"При поражении спинного мозга на каком уровне возникает риск автономной дисрефлексии?",["Ниже L3","Выше Th6","Только при ампутации","На уровне крестца"],1,"Дисрефлексия характерна для поражений выше шестого грудного сегмента."],
+[3,"Признаки автономной дисрефлексии:",["Бледность и снижение давления","Головная боль, покраснение лица, потливость, резкий подъём давления","Мышечная слабость","Усиление аппетита"],1,"Это неотложное состояние: занятие прекращают и устраняют раздражитель."],
+[3,"Зачем пользователю коляски на занятии выполнять отжимания на руках в коляске?",["Для развития силы ног","Для профилактики пролежней за счёт разгрузки ягодиц","Для разминки","Для проверки тормозов"],1,"Периодическая разгрузка улучшает кровоснабжение тканей."],
+[3,"Что делают перед занятием обучающиеся с нарушением функций тазовых органов?",["Плотно едят","Опорожняют мочевой пузырь","Делают массаж","Ничего"],1,"Переполнение мочевого пузыря — частая причина дисрефлексии."],
+[3,"Какой вид спорта создан для спортсменов с тяжёлыми поражениями ОДА и классами BC1–BC4?",["Голбол","Бочча","Торбол","Волейбол сидя"],1,"Бочча — паралимпийский вид для спортсменов с выраженными двигательными нарушениями."],
+[3,"Для чего в бочче класса BC3 используется рампа?",["Для подъёма на площадку","Чтобы спортсмен мог направить мяч, не имея возможности бросить его рукой","Для хранения мячей","Для разметки"],1,"Помощник устанавливает рампу по командам игрока и не смотрит на площадку."],
+[3,"Какая температура воды рекомендуется для занятий плаванием детей с ДЦП?",["18–20 °C","24–25 °C","30–32 °C","38–40 °C"],2,"Тёплая вода снижает мышечный тонус."],
+[3,"Основное правило волейбола сидя:",["Можно вставать при ударе","Ягодицы касаются пола в момент удара по мячу","Мяч бьют только ногами","Играют на колясках"],1,"Отрыв ягодиц от пола при ударе является нарушением."],
+[4,"Код лёгкой умственной отсталости по МКБ-10:",["F70","F71","F72","F84"],0,"F70 — лёгкая, F71 — умеренная, F72 — тяжёлая, F73 — глубокая."],
+[4,"Какое состояние при синдроме Дауна требует исключения кувырков и нагрузки на шею без заключения врача?",["Плоскостопие","Атлантоаксиальная нестабильность","Близорукость","Сколиоз"],1,"Нестабильность первого и второго шейных позвонков опасна травмой спинного мозга."],
+[4,"Какое правило инструкции главное для обучающихся с интеллектуальными нарушениями?",["Подробное объяснение заранее","Одно действие на одну короткую инструкцию с показом","Только письменная инструкция","Каждый раз новые слова"],1,"Короткие неизменные формулировки и наглядность облегчают понимание."],
+[4,"Как часто меняют вид деятельности на уроке с детьми с интеллектуальными нарушениями?",["Каждые 20 минут","Каждые 5–7 минут","Раз за урок","Не меняют"],1,"Частая смена задач компенсирует неустойчивость внимания и утомляемость."],
+[4,"Что такое анализ задачи (task analysis)?",["Тестирование физических качеств","Разбиение навыка на последовательные мелкие шаги для пошагового обучения","Анализ ошибок после соревнований","Медицинское обследование"],1,"Каждый шаг осваивается отдельно, затем шаги объединяются в цепочку."],
+[4,"Какое физическое качество при синдроме Дауна обычно не развивают специально?",["Силу","Гибкость, так как характерна гипермобильность суставов","Координацию","Выносливость"],1,"Важнее укреплять мышцы вокруг гипермобильных суставов."],
+[4,"Как называется программа Специальной Олимпиады, где в одной команде играют спортсмены с интеллектуальными нарушениями и без них?",["Паралимпийская программа","Объединённый спорт (Unified Sports)","Сурдлимпийская программа","Программа Virtus"],1,"Объединённый спорт развивает социальную интеграцию."],
+[4,"Какой класс на Паралимпийских играх предназначен для спортсменов с нарушением интеллекта?",["T/S20","T/S11","T/F40","BC3"],0,"Класс 20 соответствует классу II1 по Virtus."],
+[4,"Какой метод формирует двигательный стереотип у обучающихся с интеллектуальными нарушениями?",["Однократный показ","Многократное повторение в неизменных условиях","Свободная игра без правил","Только словесное объяснение"],1,"Стабильные условия и повторения закрепляют навык."],
+[4,"Как лучше хвалить обучающегося с интеллектуальными нарушениями?",["В конце четверти","Сразу после выполнения и конкретно: «ты прыгнул в красный обруч»","Не хвалить, чтобы не отвлекать","Только оценкой в журнале"],1,"Немедленное конкретное подкрепление закрепляет правильное действие."],
+[5,"Что обеспечивает предсказуемость занятия для ребёнка с РАС?",["Каждый раз новые упражнения","Визуальное расписание и одинаковые ритуалы начала и окончания","Громкая музыка","Смена педагога"],1,"Предсказуемость снижает тревожность."],
+[5,"Что такое иерархия подсказок с угасанием?",["Постепенное увеличение помощи","Переход от физической подсказки к жестовой и визуальной с постепенным уменьшением помощи","Подсказки только словами","Отказ от подсказок"],1,"Цель — самостоятельное выполнение."],
+[5,"Какой сигнал лучше заменить на занятии с детьми с РАС?",["Поднятую руку","Свисток, на поднятую руку или визуальный сигнал","Карточку","Таймер"],1,"Резкие звуки могут вызвать сенсорную перегрузку."],
+[5,"Что делать при сенсорной перегрузке ребёнка с РАС на уроке?",["Наказать","Остановить задание и отвести в зону отдыха","Увеличить нагрузку","Продолжать урок, не обращая внимания"],1,"Нужен заранее согласованный протокол действий."],
+[5,"Какие упражнения по данным исследований уменьшают стереотипное поведение при РАС?",["Растягивание","Циклические упражнения на выносливость: бег, велосипед, плавание","Статические позы","Упражнения на гибкость пальцев"],1,"Аэробная нагрузка снижает частоту стереотипий."],
+[5,"Что такое видеомоделирование?",["Съёмка урока для отчёта","Показ ребёнку видео с выполнением задания до самого занятия","Видеоигра","Компьютерное тестирование"],1,"Ребёнок заранее видит, что и как будет делать."],
+[5,"Как называется модель структурированного обучения для детей с РАС?",["TEACCH","Brockport","STEP","TGMD"],0,"TEACCH основана на структурировании пространства, времени и задания."],
+[5,"Какой класс Virtus предназначен для спортсменов с РАС без нарушения интеллекта?",["II1","II2","II3","T20"],2,"II3 пока не входит в паралимпийскую программу."],
+[5,"Какой инструмент оценивает крупную моторику детей с РАС (локомоция и навыки с мячом)?",["TGMD-3","Тест Купера","Проба Ромберга","Динамометрия"],0,"Test of Gross Motor Development, третья версия."],
+[5,"Какое действие с ребёнком с РАС неуместно без предупреждения?",["Показ карточки","Неожиданное прикосновение","Спокойная фраза с именем ребёнка","Включение визуального таймера"],1,"Многие дети с РАС болезненно реагируют на неожиданный тактильный контакт."],
+[6,"Модель STEP для инклюзивного урока предполагает изменение:",["Только правил","Пространства, задания, инвентаря и состава участников","Только инвентаря","Только времени урока"],1,"Space, Task, Equipment, People."],
+[6,"Как рассчитывается целевая ЧСС по формуле Карвонена?",["220 − возраст","ЧСС покоя + (220 − возраст − ЧСС покоя) × интенсивность","ЧСС покоя × 2","(220 − возраст) × 0,5"],1,"Формула учитывает резерв ЧСС."],
+[6,"Какую интенсивность берут для начинающих и слабо подготовленных?",["40–50 %","80–90 %","95–100 %","Без ограничений"],0,"Нагрузку повышают постепенно."],
+[6,"Какой метод используется, когда педагог проводит движение конечностями обучающегося, затем тот повторяет сам?",["Соревновательный","Пассивно-активный","Игровой","Круговой"],1,"Характерен для работы с детьми с поражением ОДА и незрячими."],
+[6,"Моторная плотность урока АФК обычно ниже, чем на общем уроке, потому что:",["Уроки короче","Больше времени уходит на объяснение, ориентировку, пересаживание и отдых","Учитель ленится","Нет инвентаря"],1,"Плотность 40–70 % в зависимости от группы считается нормальной."],
+[6,"Какая структура урока АФК?",["Только основная часть","Подготовительная, основная, заключительная части","Разминка и игра","Тестирование и отдых"],1,"Пик нагрузки обычно приходится на вторую половину основной части."],
+[6,"Что такое универсальный дизайн обучения на уроке?",["Одинаковая форма для всех","Подача задания сразу несколькими способами: устно, показом, схемой","Отдельный урок для каждого","Урок без правил"],1,"Задание становится доступным для обучающихся с разными нарушениями."],
+[6,"Как измеряют пульс на занятии?",["За минуту в покое","Сразу после упражнения за 10 секунд и умножают на 6","По ощущениям","Раз в неделю"],1,"Через минуту пульс заметно снижается, поэтому измеряют сразу."],
+[7,"Сколько медалей завоевала сборная Казахстана на Паралимпийских играх в Париже-2024?",["5","7","9","12"],2,"2 золотые, 3 серебряные, 4 бронзовые; лучший результат страны на летних Паралимпиадах."],
+[7,"Кто стал первым в истории Казахстана двукратным паралимпийским чемпионом?",["Ербол Хамитов","Давид Дегтярёв","Нурдаулет Жумагали","Ергали Шамей"],1,"Парапауэрлифтинг, до 54 кг: золото в Токио-2020 и Париже-2024."],
+[7,"В каком виде спорта сборная Казахстана заняла первое командное место на Сурдлимпийских играх в Токио-2025?",["Вольная борьба","Лёгкая атлетика","Сурдодзюдо","Плавание"],2,"Сурдодзюдо принесло 11 медалей."],
+[7,"Сколько медалей завоевали казахстанские сурдлимпийцы в Токио-2025?",["13","25","29","41"],1,"8 золотых, 4 серебряные, 13 бронзовых."],
+[7,"Кто принёс Казахстану золото зимних Паралимпийских игр Милан-Кортина-2026?",["Александр Герлиц","Ербол Хамитов","Александр Колядин","Давид Дегтярёв"],1,"Парабиатлон сидя, гонка преследования."],
+[7,"Какой класс соответствует наиболее тяжёлому нарушению зрения?",["B1","B2","B3","T13"],0,"Острота зрения хуже LogMAR 2,6."],
+[7,"Классы T51–54 и F51–57 в лёгкой атлетике предназначены для:",["Спортсменов с нарушением зрения","Спортсменов на колясках","Спортсменов с нарушением интеллекта","Глухих спортсменов"],1,"Это классы для спортсменов, выступающих сидя."],
+[7,"Какая организация проводит Сурдлимпийские игры?",["Международный паралимпийский комитет","Международный комитет спорта глухих (ICSD)","Virtus","Специальная Олимпиада"],1,"Сурдлимпийское движение существует с 1924 года и отдельно от паралимпийского."]];
+
+
+const DEEP={
+v:{
+about:"Нарушения зрения различают по глубине: тотальная слепота, слепота с остаточным зрением (светоощущение, форменное зрение до 0,04) и слабовидение (острота зрения 0,05–0,4 на лучшем глазу с коррекцией). Основные причины у детей: врождённые аномалии, атрофия зрительного нерва, ретинопатия недоношенных, врождённая катаракта и глаукома, миопия высокой степени. Нередко нарушение сочетается с нистагмом и косоглазием.",
+motor:["Нарушения осанки, плоскостопие, мышечная слабость","Шаркающая походка, широкая постановка стоп, наклон туловища вперёд","Снижены равновесие, точность движений, скорость, пространственная ориентировка","Страх перед свободным пространством, скованность, гиподинамия","Двигательные стереотипии (раскачивание, надавливание на глаза)"],
+assoc:["Отставание физического развития","Функциональные нарушения сердечно-сосудистой и дыхательной систем","Нарушения речи и эмоционально-волевой сферы при ранней слепоте"],
+princ:["Опора на сохранные анализаторы: слух, осязание, мышечное чувство, остаточное зрение","Охрана остаточного зрения и строгий учёт офтальмологических противопоказаний","Безопасная и постоянная среда, в которой инвентарь всегда на одном месте","Постепенное расширение пространства самостоятельного движения"],
+qual:[["Сила","Упражнения с собственным весом, эспандеры, набивные мячи до 1–2 кг, тренажёры с фиксированной траекторией","Повторный метод, круговая тренировка со станциями на постоянных местах; 8–12 повторений, 2–3 подхода","Исключить натуживание и предельные отягощения при миопии высокой степени, глаукоме, после операций на глазах"],
+["Быстрота","Реакция на звуковой сигнал, бег 10–20 м по направляющему тросу или с лидером, старты из разных положений","Повторный метод с полным отдыхом, игры с реакцией на звук","Финиш обозначается голосом, за финишем 8–10 м свободного пространства и маты"],
+["Выносливость","Ходьба, бег с лидером, плавание, лыжи, велотренажёр, тандем","Равномерный метод, ЧСС 120–150 уд/мин, 10–30 мин; плавание наиболее безопасно","При отслойке сетчатки исключить сотрясения и прыжки, предпочтительны плавание и тренажёры"],
+["Гибкость","Активные и пассивные упражнения на растягивание, упражнения у гимнастической стенки","Повторный метод, удержание позы 15–30 с","Избегать положений с головой ниже уровня пояса при высоком внутриглазном давлении"],
+["Координация и равновесие","Ходьба по покрытиям разной фактуры, балансировочные подушки, упражнения на гимнастической скамье, голбол, торбол","Вариативный метод, постепенное усложнение опоры; для слабовидящих упражнения с закрытыми глазами для тренировки других анализаторов","Обязательная страховка, ограниченная высота снарядов"],
+["Пространственная ориентировка","Ходьба к звуковому ориентиру, ориентирование в зале по стенам и разметке, игры со звучащим мячом","Метод сенсорных ориентиров, постепенное уменьшение подсказок","Постоянная планировка зала, предупреждение о любых изменениях"]],
+teach:{verbal:"Объяснение с точным указанием направлений относительно тела обучающегося, описание пространства, счёт и ритмические команды, описание ошибки сразу после попытки.",visual:"Для слабовидящих: крупный показ на контрастном фоне, яркий инвентарь, педагог стоит спиной к источнику света не напротив окна. Для незрячих наглядность заменяется осязанием: обучающийся ощупывает позу педагога, рельефные схемы, макеты.",practical:"Метод «рука в руке» и направляющей помощи, совместное выполнение с партнёром, расчленённое разучивание с последующим объединением, многократное повторение до автоматизма.",special:["Звуковые и вибрационные ориентиры: маяк, мяч с колокольчиком, хлопки","Тактильная разметка на полу и стенах","Обучение со зрячим партнёром или лидером","Корректирующая обратная связь вслух, без жестов"]},
+org:{size:"Слабовидящие 8–12 человек, незрячие 6–8 человек (рекомендации методической литературы)",dur:"Урок 40–45 минут, 2–3 раза в неделю; дополнительно коррекционные занятия по ЛФК, ритмике и пространственной ориентировке",dens:"Моторная плотность 50–60 %, так как больше времени уходит на объяснение и ориентировку",items:["Перед началом года педагог получает от офтальмолога перечень противопоказаний для каждого обучающегося и ведёт карту ограничений","Зал: равномерное освещение без бликов, контрастная разметка, мягкая обивка стен и опор, отсутствие выступающих предметов, закрытые двери","Построение в шеренгу у стены с касанием соседа; перемещение по залу вдоль стены или по тросу","Сигналы подаются голосом, свистком и хлопками, у каждого задания свой постоянный сигнал","Слабовидящие занимаются в спортивных очках; в голболе все игроки в светонепроницаемых очках","При совместном обучении со зрячими назначается партнёр-лидер и обсуждаются правила безопасности для всего класса"]}},
+h:{
+about:"Выделяют глухих (стойкая двусторонняя потеря слуха, при которой самостоятельное восприятие речи невозможно), слабослышащих (тугоухость I–III степени, речь воспринимается с помощью аппаратов) и позднооглохших, утративших слух после овладения речью. Всё больше детей пользуются кохлеарными имплантами. Нарушение слуха влияет на развитие речи, словесно-логического мышления и общения.",
+motor:["Нарушение статического и динамического равновесия, связанное с поражением вестибулярного аппарата","Сниженные точность, координация и ритм движений, замедленная реакция","Отставание скоростно-силовых качеств и пространственной ориентировки","Поверхностное дыхание и нарушения осанки","Сила и выносливость обычно близки к показателям слышащих сверстников"],
+assoc:["Нарушения речи разной степени","Хронические отиты (ограничивают плавание)","При синдромальной глухоте возможны нарушения зрения (синдром Ашера) и пороки развития"],
+princ:["Зрительно-двигательная опора: всё, что объясняется, показывается","Единство развития движений и речи, обогащение словаря спортивных терминов","Систематическая вестибулярная тренировка","Безопасность слуховых аппаратов и имплантов"],
+qual:[["Равновесие","Ходьба по уменьшенной и наклонной опоре, стойки на балансирах, вращения, качания, упражнения с закрытыми глазами","Постепенное усложнение: уменьшение площади опоры, выключение зрения, добавление предмета; 10–15 минут на каждом уроке","Страховка; кувырки и вращения головы у детей с имплантами только по согласованию с сурдологом"],
+["Быстрота","Старты и игры по зрительному сигналу, эстафеты, бег 20–30 м","Повторный и игровой методы; сигнал флажком, светом, жестом","Сигнал должен быть виден всем: участники стоят лицом к педагогу"],
+["Ритм и координация","Ходьба и прыжки в ритме мигания света, под удары барабана, вибрацию пола; скакалка, жонглирование","Метод сопряжённого воздействия, переход от медленного темпа к быстрому","Музыкальный ритм дублируется световым и тактильным"],
+["Сила","Упражнения с собственным весом, гантели, эспандеры, круговая тренировка","Повторный метод, стандартная дозировка по возрасту","Особых ограничений нет; исключить удары по голове"],
+["Выносливость","Бег, лыжи, плавание, велосипед, спортивные игры","Равномерный и переменный методы, ЧСС 130–160 уд/мин","При хроническом отите плавание только с защитой ушей и после разрешения ЛОР-врача"],
+["Дыхание","Дыхательная гимнастика, упражнения с выдохом на звук, надувание мячей","Включается в каждую часть урока","Связывается с речевыми упражнениями"]],
+teach:{verbal:"Короткие инструкции до начала движения при хорошем освещении лица педагога, с жестовым языком и дактилологией; новые термины записываются на доске или карточке и закрепляются в речи обучающихся.",visual:"Ведущий метод. Зеркальный показ, демонстрация сверстником, видеозаписи с замедлением, схемы, карточки, цветовые сигналы.",practical:"Целостный и расчленённый методы, игровой и соревновательный, с обязательной зрительной обратной связью: оценка жестом, карточкой, показом ошибки.",special:["Система зрительных сигналов: флажки, световые сигналы, поднятая рука","Чтение с губ: педагог не жуёт, не закрывает лицо и не говорит спиной","Слуховые аппараты используются на уроке, кроме контактных игр и плавания","Перед контактной игрой договариваются о знаках остановки"]},
+org:{size:"Глухие 8–10 человек, слабослышащие 10–12 человек",dur:"Урок 45 минут, 2–3 раза в неделю, коррекционные занятия по ритмике и развитию слухового восприятия",dens:"Моторная плотность 60–70 %",items:["Педагог располагается так, чтобы его видели все: перед строем, лицом к группе, не против окна","Строевые команды отрабатываются жестами с первого урока","Свисток не используется как единственный сигнал","Объяснение не даётся во время выполнения упражнения: сначала останавливают группу","В разминку каждого урока включаются вестибулярные упражнения","В инклюзивном классе слышащие одноклассники осваивают базовые жесты и условные знаки"]}},
+o:{
+about:"Группа объединяет детский церебральный паралич, травматические и врождённые поражения спинного мозга (в том числе spina bifida), ампутации и врождённые дефекты конечностей, последствия полиомиелита и другие заболевания. Основные формы ДЦП: спастическая диплегия, гемиплегическая, двойная гемиплегия, гиперкинетическая, атонически-астатическая. При спинальной травме возможности движения определяются уровнем поражения: при шейном уровне развивается тетраплегия, при грудном и поясничном параплегия.",
+motor:["ДЦП: нарушение мышечного тонуса, патологические тонические рефлексы, синкинезии, контрактуры, нарушение равновесия и тонкой моторики","Спинальные поражения: параличи, нарушение чувствительности и функций тазовых органов, вегетативные расстройства","Ампутации: асимметрия нагрузки, перегрузка сохранных конечностей, нарушение биомеханики ходьбы","У всех групп повышен риск гиподинамии и избыточного веса"],
+assoc:["При ДЦП возможны нарушения речи, зрения, слуха, интеллекта и эпилептический синдром","При спинальных поражениях есть риск пролежней, остеопороза, автономной дисрефлексии, инфекций мочевых путей","После ампутации возможны фантомные боли и потёртости культи"],
+princ:["Показ из того же исходного положения, что у обучающегося","Нормализация тонуса до начала основной работы","Работа в безопасных положениях, которые не провоцируют патологические рефлексы","Опора на сохранные функции и обучение навыкам самообслуживания"],
+qual:[["Сила","Изометрические и динамические упражнения с эспандером, гантелями 0,5–2 кг, собственным весом; на коляске упражнения для плечевого пояса и мышц корпуса","При ДЦП укрепляют ослабленные мышцы-антагонисты спастичных (разгибатели), в медленном темпе без рывков; 8–15 повторений","Не выполнять упражнения на силу через боль и со спастичными мышцами в сокращённом положении"],
+["Выносливость","Передвижение на коляске, ручной велоэргометр, плавание, ходьба с опорой","Равномерный и интервальный методы; при поражении выше Th6 контроль по шкале Борга","Наблюдать за дыханием, цветом кожи и самочувствием"],
+["Гибкость","Медленное пассивное растягивание, лечение положением, упражнения в воде","Удержание 30–60 с, ежедневно; растягиваются спастичные мышцы-сгибатели и приводящие","Без насильственного растягивания; при гипермобильности суставов не применять"],
+["Равновесие и координация","Удержание позы сидя и стоя с опорой, вертикализатор, баланс сидя с мячом, броски в цель","Постепенное уменьшение опоры, игровой метод (бочча, броски в обруч)","Страховка, страховочные пояса"],
+["Тонкая моторика","Захват мячей разного размера, упражнения с пластилином, пальчиковая гимнастика, бочча","Ежедневно короткими сериями","Учитывать гиперкинезы, работать в удобной позе"],
+["Быстрота","Реакция руками на сигнал, ускорения на коляске на коротких отрезках","Повторный метод с отдыхом","У спортсменов на коляске сначала обучают безопасному торможению"]],
+teach:{verbal:"Короткое объяснение, называние частей тела и направлений, словесная поддержка; у детей с нарушением речи проверяется понимание инструкции.",visual:"Показ в положении сидя или на коляске, зеркало для самоконтроля, видеозапись своих движений.",practical:"Пассивно-активный метод (движение выполняется с помощью педагога, затем самостоятельно), направляющая помощь, расчленённое разучивание, использование ортезов, поручней и ассистивных устройств. Специалисты ЛФК применяют методы проприоцептивного нервно-мышечного облегчения.",special:["Перед занятием нормализация тонуса: расслабление, потряхивания, тёплая вода","Выбор исходного положения, которое не вызывает патологических рефлексов","Обучение пересаживанию и падению из коляски","Индивидуальная дозировка по самочувствию и ЧСС"]},
+org:{size:"4–6 человек; при тяжёлых формах ДЦП 2–4 человека или индивидуально",dur:"30–40 минут с паузами отдыха; при тяжёлых поражениях 2–3 коротких занятия в день",dens:"Моторная плотность 40–50 %, много времени уходит на пересаживание и позиционирование",items:["План занятий согласуется с врачом ЛФК и ортопедом, учитываются показания к ношению ортезов","Доступность: пандусы, двери шириной не менее 0,9 м, поручни, доступные раздевалки и санузлы","Ассистент помогает с пересаживанием и одеванием, педагог обучает этому обучающегося","Перед занятием обучающиеся с нарушением функций тазовых органов опорожняют мочевой пузырь","Инвентарь подбирается под хват: лёгкие мячи с фактурой, рампы, утяжелённые манжеты","В инклюзивном классе используется модель STEP: изменение пространства, задания, инвентаря, правил"]}},
+i:{
+about:"Интеллектуальные нарушения (умственная отсталость) характеризуются стойким снижением познавательной деятельности и ограничениями адаптивного поведения, возникшими в детстве. По МКБ-10 выделяют лёгкую (F70), умеренную (F71), тяжёлую (F72) и глубокую (F73) степени. Частая причина хромосомные синдромы, прежде всего синдром Дауна.",
+motor:["Отставание в развитии основных движений: ходьба, бег, прыжки, метания","Нарушение координации, точности, ритма и темпа движений","Сниженные равновесие, пространственная ориентировка, мелкая моторика","Низкие показатели выносливости и силы, частый избыточный вес","При синдроме Дауна мышечная гипотония и гипермобильность суставов"],
+assoc:["Неустойчивое внимание, механическая память, конкретное мышление, быстрая утомляемость","Пороки сердца, нарушения зрения и слуха, эпилептический синдром","При синдроме Дауна атлантоаксиальная нестабильность, при которой противопоказаны кувырки, прыжки в воду и нагрузка на шею без рентгенологического заключения"],
+princ:["Наглядность и многократное повторение","Одно задание на одну инструкцию","Игровая форма и частая смена деятельности","Постоянство ритуалов и структуры урока, поощрение сразу после выполнения"],
+qual:[["Координация","Ходьба по разметке, полосы препятствий, метание в цель, упражнения с мячом, ритмика","Вариативный и игровой методы, от простых движений к соединениям из двух-трёх элементов","Стабильный порядок станций на полосе"],
+["Сила","Упражнения с собственным весом, набивные мячи 0,5–1 кг, лазание по гимнастической стенке, перетягивание каната","Круговая тренировка из 4–5 простых станций; 8–12 повторений","При синдроме Дауна без нагрузки на шейный отдел"],
+["Выносливость","Ходьба, медленный бег, подвижные игры, плавание, велосипед, лыжи","Равномерный метод в игровой форме, постепенное увеличение длительности с 5 до 15–20 минут","Контроль ЧСС и внешних признаков утомления, учёт пороков сердца"],
+["Быстрота","Эстафеты, игры с догонялками, старты по сигналу","Игровой и соревновательный методы","Простые и неизменные правила игры"],
+["Гибкость","Упражнения на растягивание у стенки, в парах","Повторный метод в медленном темпе","При синдроме Дауна гибкость не развивают, а укрепляют мышцы вокруг гипермобильных суставов"],
+["Ориентировка и ритм","Построения и перестроения по цветным меткам, ходьба под бубен, музыкально-ритмические игры","Метод сопряжённого воздействия: движение с речью и счётом","Постоянные ориентиры в зале"]],
+teach:{verbal:"Короткие, неизменные по формулировке инструкции, по одному действию; проговаривание действия вместе с обучающимся; конкретная похвала («ты прыгнул в красный обруч»).",visual:"Ведущий метод: показ педагогом и сверстником-образцом, пиктограммы для каждого задания, цветовые метки, предметные ориентиры.",practical:"Совместное выполнение («делай со мной»), анализ задачи: разбиение навыка на мелкие шаги и обучение по цепочке; многократное повторение для формирования двигательного стереотипа; игровой и соревновательный методы.",special:["Смена вида деятельности каждые 5–7 минут","Постоянный ритуал начала и окончания урока","Подкрепление: похвала, жетоны, любимое упражнение в конце","Объединённый спорт Специальной Олимпиады: совместные команды с обучающимися без нарушений"]},
+org:{size:"Лёгкая степень до 12 человек; умеренная 6–8 человек; тяжёлая и глубокая индивидуально или 2–4 человека",dur:"Урок 40 минут, для младших 30–35 минут, 3 раза в неделю; коррекционные занятия по ритмике и ЛФК",dens:"Моторная плотность 50–60 % с частыми короткими паузами",items:["Содержание определяет типовая учебная программа по адаптивной физической культуре для обучающихся с нарушениями интеллекта (МП РК)","Для каждого обучающегося учитываются сопутствующие заболевания и заключение врача","Помощник учителя или ассистент обязателен на уроке при умеренной и тяжёлой степени","Задания одной полосы сохраняются несколько уроков подряд, меняется только сложность","Оценка по динамике индивидуальных показателей, а не по общим нормативам","Внеурочно: секции Специальной Олимпиады, праздники, семейные старты"]}},
+a:{
+about:"Расстройства аутистического спектра характеризуются стойкими трудностями социального взаимодействия и коммуникации, а также ограниченными, повторяющимися формами поведения и интересов. Тяжесть по DSM-5 оценивается по трём уровням необходимой поддержки. РАС часто сочетается с интеллектуальными нарушениями, эпилепсией, синдромом дефицита внимания, тревожностью.",
+motor:["Моторная неловкость и трудности планирования движений (диспраксия)","Нарушения равновесия, координации двух сторон тела, ловли и броска мяча","Трудности подражания показанному движению","Мышечная гипотония, ходьба на носках","Двигательные стереотипии: раскачивание, взмахи руками, кружение"],
+assoc:["Сенсорная гипер- или гипочувствительность к звуку, свету, прикосновению, запахам","Тревожность при изменении обстановки, нарушения сна, пищевая избирательность","Эпилептический синдром у части детей"],
+princ:["Предсказуемость: визуальное расписание, постоянные зал, время и педагог","Структурирование пространства и задания","Учёт сенсорного профиля каждого ребёнка","Подсказки с постепенным угасанием и немедленное подкрепление"],
+qual:[["Выносливость","Бег, ходьба, велосипед, плавание, батут под присмотром, беговая дорожка","Равномерный метод; циклические упражнения по данным исследований уменьшают стереотипное поведение","Визуальный таймер показывает, сколько осталось"],
+["Координация","Полосы препятствий, броски и ловля мяча, прыжки через линии, упражнения перекрёстной координации","Анализ задачи, обучение по цепочке, видеомоделирование","Одинаковый порядок станций"],
+["Равновесие","Ходьба по скамье, балансировочные подушки, стойки на одной ноге у опоры","Постепенное уменьшение опоры и подсказки","Сенсорно комфортные покрытия"],
+["Сила","Функциональные упражнения: перенос предметов, толкание мяча, лазание, «тачка», ползание в туннеле","Круговая тренировка из 3–4 станций; глубокое давление и проприоцептивная нагрузка успокаивают","Не прикасаться к ребёнку без предупреждения"],
+["Быстрота","Старты по визуальному сигналу, догонялки с тьютором","Игровой метод в знакомых правилах","Избегать громких сигналов"],
+["Гибкость","Упражнения на растягивание по визуальной карточке","Удержание позы под счёт на таймере","Учитывать нежелание прикосновений"]],
+teach:{verbal:"Минимум слов: одна короткая фраза на одно действие, имя ребёнка в начале обращения, время на ответ.",visual:"Визуальное расписание, пиктограммы (система PECS), доска «сначала — потом», социальные истории о занятии, видеомоделирование до урока.",practical:"Структурированное обучение по модели TEACCH, приёмы прикладного анализа поведения: иерархия подсказок (физическая, жестовая, визуальная) с угасанием, обучение по цепочке, подкрепление сразу после правильного действия.",special:["Сенсорные перерывы и зона отдыха в зале","Наушники с шумоподавлением, мягкий свет, отсутствие свистка","Предупреждение о любом изменении заранее, по карточке","Постепенное включение в общий класс: сначала индивидуально, затем малая группа, затем частичная инклюзия"]},
+org:{size:"Индивидуально или 2–4 ребёнка, у каждого тьютор или ассистент",dur:"Начинают с 15–20 минут, постепенно доводят до 40 минут; 3 раза в неделю",dens:"Моторная плотность 40–60 %, включая сенсорные перерывы",items:["Постоянные зал, время и педагог; любые изменения вводятся постепенно","Зал зонирован: станции заданий, зона ожидания, зона отдыха","Перед циклом занятий педагог вместе с родителями и психологом составляет сенсорный профиль ребёнка","Протокол действий при перегрузке: остановить задание, отвести в зону отдыха, не наказывать","Фиксация результатов в чек-листе: выполненные шаги, уровень подсказки, поведение","В инклюзивный класс ребёнок переходит при устойчивом выполнении расписания и с тьютором"]}}};
+
+const dot=k=>`<span class="pill"><span class="dot" style="background:${G[k].c}"></span>${G[k].n}</span>`;
+const bookCard=b=>`<article class="book" style="--sc:${b.g.length===5?"var(--band)":G[b.g[0]].c}"><div class="spine"><span>${b.y}</span><span><i></i><i></i><i></i></span></div><div class="in"><div class="top"><span class="pill">${b.t}</span>${b.g.length===5?'<span class="pill">Все группы</span>':b.g.map(dot).join("")}</div><div class="ref">${esc(b.r)}</div><div class="sum">${esc(b.s)}</div></div></article>`;
+
+function home(){document.getElementById("groups").innerHTML=KEYS.map(k=>`<a class="gcard" href="#${G[k].slug}" style="--c:${G[k].c}"><svg viewBox="0 0 320 200" aria-hidden="true">${ART[k]}</svg><b>${G[k].n}</b><small>${G[k].s}</small></a>`).join("");
+ document.getElementById("qBooks").textContent=BOOKS.length+" изданий";document.getElementById("hbart").innerHTML=`<g>${ART.v}</g><g transform="translate(0 200)">${ART.o}</g>`;}
+
+function group(k,tab){const g=G[k],sc=SC[k],D=DEEP[k];const scHTML=x=>`<h2 style="margin-top:6px">${x.t}</h2><p class="lead">${x.who}.</p><div class="cols" style="margin-top:16px"><div class="card kv"><div><h3>Задачи</h3>${ul(x.tasks)}</div><div><h3>Инвентарь</h3><p>${x.inv}</p></div><div><h3>Безопасность</h3><p>${x.safe}</p></div></div><div class="card"><ol class="steps">${x.steps.map(([m,h,t])=>`<li><span class="tm">${m}</span><span><b>${h}</b>${t}</span></li>`).join("")}</ol><div class="callout"><b>Как показывать упражнения.</b> ${x.demo}</div></div></div>`;tab=tab||"char";
+ const books=BOOKS.filter(b=>b.g.includes(k)).sort((a,b)=>b.y-a.y);
+ const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+ const T=[["char","Характеристика"],["qual","Физические качества"],["teach","Методы обучения"],["org","Организация урока"],["sc","Сценарий занятия"],["test","Тестирование"],["lit","Литература"],["cls","Допуск к классам"]];
+ const pane=(id,html)=>`<div class="pane${tab===id?" on":""}" data-p="${id}" style="--c:${g.c}">${html}</div>`;
+ document.getElementById("gpage").style.setProperty("--c",g.c);document.getElementById("gpage").innerHTML=`<a class="back" href="#home">← Все группы</a>
+ <div class="hero" style="--c:${g.c}"><div><h1>${g.n}</h1><p style="margin-top:8px;font-size:17px">${g.s}. Что важно помнить педагогу:</p>${ul(g.f)}</div><svg viewBox="0 0 320 200" aria-hidden="true">${ART[k]}</svg></div>
+ <div class="seg" role="tablist" style="--gc:${g.c}">${T.map(([id,n])=>`<button role="tab" data-t="${id}" aria-selected="${id===tab}">${n}</button>`).join("")}</div>
+ ${pane("char",`<h2>Клинико-педагогическая характеристика</h2><p class="lead" style="max-width:80ch">${D.about}</p>
+  <div class="cols3" style="margin-top:16px"><div class="card kv"><h3>Особенности моторики</h3>${ul(D.motor)}</div><div class="card kv"><h3>Сопутствующие нарушения</h3>${ul(D.assoc)}</div><div class="card kv"><h3>Специально-методические принципы</h3>${ul(D.princ)}</div></div>`)}
+ ${pane("qual",`<h2>Развитие физических качеств</h2><p class="lead">Средства, методы и дозировка с учётом особенностей группы. Нагрузку повышают постепенно, ориентируясь на ЧСС, внешние признаки утомления и заключение врача.</p>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Качество</th><th>Средства</th><th>Методы и дозировка</th><th>Ограничения</th></tr></thead><tbody>${D.qual.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table></div>`)}
+ ${pane("teach",`<h2>Методы обучения двигательным действиям</h2>
+  <div class="cols3" style="margin-top:16px"><div class="card kv"><h3>Словесные методы</h3><p>${D.teach.verbal}</p></div><div class="card kv"><h3>Наглядные методы</h3><p>${D.teach.visual}</p></div><div class="card kv"><h3>Практические методы</h3><p>${D.teach.practical}</p></div></div>
+  <div class="callout"><b>Специальные приёмы для этой группы</b>${ul(D.teach.special)}</div>`)}
+ ${pane("org",`<h2>Организация урочных занятий</h2>
+  <div class="facts3" style="margin-top:16px"><div class="card"><h3>Наполняемость группы</h3><p>${D.org.size}</p></div><div class="card"><h3>Продолжительность и частота</h3><p>${D.org.dur}</p></div><div class="card"><h3>Плотность урока</h3><p>${D.org.dens}</p></div></div>
+  <div class="card kv" style="margin-top:14px"><h3>Условия и требования</h3>${ul(D.org.items)}</div>
+  <div class="card kv" style="margin-top:14px"><h3>Структура урока</h3><ol class="steps"><li><span class="tm">5–10 мин</span><span><b>Подготовительная часть</b>Организация, сообщение задач в доступной форме, ходьба, ОРУ, коррекционные упражнения на осанку, дыхание и группу-мишень.</span></li><li><span class="tm">20–30 мин</span><span><b>Основная часть</b>Обучение двигательным действиям, развитие физических качеств, подвижные и спортивные игры; пик нагрузки во второй половине.</span></li><li><span class="tm">5–10 мин</span><span><b>Заключительная часть</b>Снижение нагрузки, упражнения на расслабление и дыхание, игра малой подвижности, подведение итогов в доступной форме.</span></li></ol></div>
+  <p class="note">Численность групп указана по рекомендациям методической литературы по АФК. Нормы наполняемости классов специальных организаций образования устанавливают нормативные акты МП РК.</p>`)}
+ ${pane("sc",`<h2>Сценарии занятий</h2><p class="lead">${sc.length} сценария по 45 минут. Выберите тему.</p><div class="scpick" role="tablist">${sc.map((x,i)=>`<button data-s="${i}" aria-selected="${i===0}"><b>${i+1}</b>${x.t}</button>`).join("")}</div><div id="scbody"></div>`)}
+ ${pane("test",`<h2>Тестовая батарея</h2><p class="lead">Оценка проводится по динамике относительно исходного уровня обучающегося или по нормам своей группы. Рассчитать нормы можно в разделе <a href="#tools">Калькуляторы</a>.</p>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Качество</th><th>Тест</th><th>Адаптация</th></tr></thead><tbody>${TESTS[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`)}
+ ${pane("lit",`<h2>Литература для этой группы</h2><div class="books" style="margin-top:14px">${books.map(bookCard).join("")}</div>`)}
+ ${pane("cls",`<h2>Допуск к спортивным классам</h2>
+  <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Организация</th><th>Классы</th><th>Минимальный критерий</th></tr></thead><tbody>${ELIG[k].map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>
+  <p class="note">В школе РК группу для занятий физической культурой (основная, подготовительная, специальная А и Б) определяет врач. Обучающиеся группы А занимаются по адаптированной программе, группы Б направляются на ЛФК.</p>`)}`;
+ const sb=document.getElementById("scbody");sb.innerHTML=scHTML(sc[0]);
+ document.querySelector("#gpage .scpick").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#gpage .scpick button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));sb.innerHTML=scHTML(sc[+b.dataset.s]);};
+ document.querySelector("#gpage .seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#gpage .seg button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));document.querySelectorAll("#gpage .pane").forEach(p=>p.classList.toggle("on",p.dataset.p===b.dataset.t));};}
+
+let bf="";
+function books(){const q=document.getElementById("q").value.toLowerCase().trim();
+ document.getElementById("bfil").innerHTML=[["","Все"],...KEYS.map(k=>[k,G[k].n])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${bf===k}">${n}</button>`).join("");
+ const L=BOOKS.filter(b=>(!bf||b.g.includes(bf))&&(!q||(b.r+b.s+b.t).toLowerCase().includes(q))).sort((a,b)=>b.y-a.y);
+ document.getElementById("blist").innerHTML=L.length?L.map(bookCard).join(""):'<p class="lead">Ничего не найдено. Измените запрос или фильтр.</p>';}
+document.getElementById("bfil").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){bf=c.dataset.k;books()}});
+document.getElementById("q").addEventListener("input",books);
+document.getElementById("classic").innerHTML=CLASSIC.map(r=>`<article class="book" style="--sc:#7a8696"><div class="spine"><span style="font-size:11px;text-align:center">до 2021</span></div><div class="in"><div class="ref">${esc(r)}</div></div></article>`).join("");
+
+function medals(){const tot=m=>m[5]||m[2]+m[3]+m[4];const mx=Math.max(...MED.map(tot));const w=v=>(v/mx*100).toFixed(1)+"%";
+ document.getElementById("medals").innerHTML=MED.map(m=>`<div class="mrow"><div><b>${m[0]}</b><small>${m[1]}</small></div><div class="sb" role="img" aria-label="${m[0]}: ${tot(m)} медалей">${m[3]===null?`<span class="gd" style="width:${w(m[2])}"></span><span style="width:${w(tot(m)-m[2])};background:repeating-linear-gradient(90deg,#a3aeb5 0 8px,#bf7a3e 8px 16px)"></span>`:`<span class="gd" style="width:${w(m[2])}"></span><span class="sv" style="width:${w(m[3])}"></span><span class="bz" style="width:${w(m[4])}"></span>`}</div><div class="t">${tot(m)}</div></div>`).join("");
+ document.getElementById("evs").innerHTML=EV.map(([t,l])=>`<article class="card"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");}
+
+function calc(){const a=document.getElementById("data").value.split(/[\s;]+/).map(s=>parseFloat(s.replace(",","."))).filter(n=>!isNaN(n));const d=+document.getElementById("dir").value,me=parseFloat(document.getElementById("me").value);
+ const out=document.getElementById("lvls"),st=document.getElementById("stat"),gr=document.getElementById("grade");
+ if(a.length<5){out.innerHTML="";st.textContent="Введите не менее 5 результатов.";gr.textContent="—";document.getElementById("expl").textContent="";return}
+ const M=a.reduce((s,x)=>s+x,0)/a.length,S=Math.sqrt(a.reduce((s,x)=>s+(x-M)**2,0)/(a.length-1));const f=v=>(Math.round(v*10)/10).toString().replace(".",",");
+ st.textContent=`Человек: ${a.length}. Среднее ${f(M)}, σ = ${f(S)}`;
+ const B=[["Высокий",1.5],["Выше среднего",.5],["Средний",-.5],["Ниже среднего",-1.5],["Низкий",-Infinity]];
+ const z=isNaN(me)||!S?null:d*(me-M)/S;const lv=z===null?null:B.find(b=>z>=b[1])[0];gr.textContent=lv||"—";
+ document.getElementById("expl").textContent=lv?`Результат ученика ${f(me)} при среднем по группе ${f(M)}: это ${d*(me-M)>=0?"на "+f(Math.abs(me-M))+" лучше":"на "+f(Math.abs(me-M))+" хуже"} среднего, уровень «${lv.toLowerCase()}».`:"";
+ out.innerHTML=B.map(([n,k],i)=>{const hi=i?B[i-1][1]:Infinity;const c=a.filter(x=>{const zz=d*(x-M)/S;return zz>=k&&zz<hi}).length;
+  const lo=k===-Infinity?null:M+d*k*S,up=hi===Infinity?null:M+d*hi*S;
+  const r=d>0?(lo===null?`< ${f(up)}`:up===null?`≥ ${f(lo)}`:`${f(lo)}–${f(up)}`):(lo===null?`> ${f(up)}`:up===null?`≤ ${f(lo)}`:`${f(up)}–${f(lo)}`);
+  return `<div><span style="${n===lv?"font-weight:700":""}">${n}</span><span class="b" style="width:${Math.max(4,c/a.length*100)}%;opacity:${n===lv?1:.35}"></span><span style="white-space:nowrap;font-variant-numeric:tabular-nums">${r}</span></div>`}).join("")+'<p class="note">Границы уровней: среднее ± 0,5σ и ± 1,5σ.</p>';}
+function hr(){const A=+document.getElementById("age").value,R=+document.getElementById("rest").value,I=+document.getElementById("int").value;const ok=A>0&&R>0,t=Math.round(R+(220-A-R)*I);document.getElementById("hr").textContent=ok?`${t} уд/мин`:"—";
+ document.getElementById("hrex").textContent=ok?`Ваш пример: ${R} + (220 − ${A} − ${R}) × ${String(I).replace(".",",")} = ${R} + ${220-A-R} × ${String(I).replace(".",",")} ≈ ${t} уд/мин. Держите пульс на занятии около этого значения, допустимо ±5 уд/мин.`:"";}
+["data","dir","me"].forEach(id=>document.getElementById(id).addEventListener("input",calc));
+["age","rest","int"].forEach(id=>document.getElementById(id).addEventListener("input",hr));
+
+let qt=-1,qs=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quiz(){const pool=QB.filter(q=>qt<0||q[0]===qt);qs=shuffle(pool).slice(0,10).map(q=>{const o=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));return{top:q[0],q:q[1],o,ex:q[4]}});
+ document.getElementById("qtop").innerHTML=[[-1,"Все темы"],...QTOP.map((t,i)=>[i,t])].map(([i,t])=>`<button class="chip" data-t="${i}" aria-pressed="${qt===i}">${t} <span style="opacity:.6">${i<0?QB.length:QB.filter(q=>q[0]===i).length}</span></button>`).join("");
+ document.getElementById("qinfo").textContent=`Банк: ${pool.length} вопросов по выбранной теме. В тесте ${qs.length} случайных вопросов, варианты ответов перемешаны.`;
+ let ok=0,dn=0;const el=document.getElementById("quizbox");document.getElementById("qresult").innerHTML="";
+ el.innerHTML=qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="qt">${QTOP[q.top]}</div><p>${i+1}. ${q.q}</p>${q.o.map((o,j)=>`<button data-j="${j}">${o.t}</button>`).join("")}<div class="ex">${q.ex}</div></div>`).join("");
+ document.getElementById("qscore").textContent=`Отвечено 0 из ${qs.length}`;
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const box=b.closest(".q");if(box.classList.contains("done"))return;const q=qs[+box.dataset.i];box.classList.add("done");
+  q.o.forEach((o,j)=>{if(o.ok)box.querySelectorAll("button")[j].classList.add("ok")});const right=q.o[+b.dataset.j].ok;if(!right)b.classList.add("no");else ok++;dn++;
+  document.getElementById("qscore").textContent=`Отвечено ${dn} из ${qs.length}, верно ${ok}`;
+  if(dn===qs.length){const pct=Math.round(ok/qs.length*100);const msg=pct>=90?"Отличный результат: материал усвоен.":pct>=70?"Хороший результат. Просмотрите пояснения к ошибкам.":pct>=50?"Удовлетворительно. Рекомендуется повторить разделы по темам ошибок.":"Материал стоит изучить ещё раз: откройте страницы групп и вкладки «Характеристика» и «Методы обучения».";
+   document.getElementById("qresult").innerHTML=`<div class="qres"><div class="big">${ok} из ${qs.length}</div><p>${pct} %. ${msg}</p><button class="btn" id="qagain">Пройти новый тест</button></div>`;
+   document.getElementById("qagain").onclick=()=>{quiz();window.scrollTo(0,document.getElementById("v-quiz").offsetTop-80)};}};}
+document.getElementById("qtop").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){qt=+c.dataset.t;quiz()}});
+document.getElementById("qreset").addEventListener("click",quiz);
+
+const TERMS=[
+["Общие понятия",[
+["Адаптивная физическая культура (АФК)","Бейімдік дене шынықтыру; бейімделген дене шынықтыру","Оба варианта встречаются в вузовских программах РК"],
+["Адаптивное физическое воспитание","Бейімдік дене тәрбиесі","Название программы КНУС: «Бейімдік дене тәрбиесі педагогы»"],
+["Адаптивный спорт","Бейімдік спорт",""],
+["Адаптивная двигательная рекреация","Бейімдік қозғалыс рекреациясы",""],
+["Физическая реабилитация","Дене оңалту; физикалық оңалту",""],
+["Лечебная физическая культура (ЛФК)","Емдік дене шынықтыру (ЕДШ)",""],
+["Абилитация","Абилитация",""],
+["Социальная адаптация","Әлеуметтік бейімделу",""],
+["Социализация","Әлеуметтену",""],
+["Педагог по адаптивной физической культуре","Бейімдік дене тәрбиесі педагогы",""],
+["Кинезиология","Кинезиология",""]]],
+["Инклюзия и сопровождение",[
+["Инклюзивное образование","Инклюзивті білім беру",""],
+["Лица с инвалидностью","Мүгедектігі бар адамдар","Корректная форма; избегайте «мүгедектер» как обращения"],
+["Ограниченные возможности","Мүмкіндігі шектеулі","«Мүмкіндігі шектеулі балалар» — дети с ограниченными возможностями"],
+["Особые образовательные потребности (ООП)","Ерекше білім беру қажеттіліктері (ЕБҚ)","«ЕБҚ бар балалар»"],
+["Психолого-педагогическое сопровождение","Психологиялық-педагогикалық сүйемелдеу",""],
+["Индивидуальная программа развития","Жеке даму бағдарламасы",""],
+["Индивидуальный учебный план","Жеке оқу жоспары",""],
+["Адаптация учебной программы","Оқу бағдарламасын бейімдеу",""],
+["Коррекция, коррекционный","Түзету, түзету-дамыту","«Түзету жаттығулары» — коррекционные упражнения"],
+["Доступная среда","Қолжетімді орта",""],
+["Универсальный дизайн обучения","Оқытудың әмбебап дизайны",""],
+["Совместное преподавание (co-teaching)","Бірлескен оқыту",""],
+["Тьютор","Тьютор",""]]],
+["Нозологические группы",[
+["Нарушение зрения","Көру қабілетінің бұзылуы",""],
+["Слепой, незрячий","Зағип","Нормативные документы РК используют «көру қабілеті бұзылған»"],
+["Слабовидящий","Нашар көретін",""],
+["Нарушение слуха","Есту қабілетінің бұзылуы",""],
+["Глухой","Естімейтін; есту қабілеті жоқ","«Саңырау» встречается, но в педагогических текстах предпочтительнее нейтральные формы"],
+["Слабослышащий","Нашар еститін",""],
+["Опорно-двигательный аппарат (ОДА)","Тірек-қимыл аппараты (ТҚА)",""],
+["Нарушения функций ОДА","Тірек-қимыл аппаратының бұзылыстары",""],
+["Детский церебральный паралич (ДЦП)","Балалар церебралды сал ауруы (БЦСА)",""],
+["Повреждение спинного мозга","Жұлынның зақымдануы",""],
+["Ампутация конечности","Аяқ-қолдың ампутациясы",""],
+["Интеллектуальные нарушения","Зияткерлік бұзылыстар","Типовые программы РК: «зияткерлік қабілеті бұзылған білім алушылар»"],
+["Умственная отсталость","Ақыл-ойдың артта қалуы","В современных текстах вытесняется термином «зияткерлік бұзылыстар»"],
+["Расстройства аутистического спектра (РАС)","Аутизм спектрінің бұзылыстары (АСБ)",""],
+["Инвалидная коляска","Мүгедектер арбасы; арба","«Арбадағы спортшы» — спортсмен на коляске"],
+["Слуховой аппарат","Есту аппараты",""],
+["Кохлеарный имплант","Кохлеарлық имплант",""],
+["Жестовый язык","Ымдау тілі",""],
+["Дактилология","Дактильдік тіл; дактилология",""]]],
+["Занятие и методика",[
+["Урок физической культуры","Дене шынықтыру сабағы",""],
+["Подготовительная часть","Дайындық бөлімі",""],
+["Основная часть","Негізгі бөлім",""],
+["Заключительная часть","Қорытынды бөлім",""],
+["Разминка","Дене қыздыру",""],
+["Общеразвивающие упражнения (ОРУ)","Жалпы дамытушы жаттығулар (ЖДЖ)",""],
+["Подвижная игра","Қимылды ойын",""],
+["Дыхательная гимнастика","Тыныс алу гимнастикасы",""],
+["Вестибулярные упражнения","Вестибулярлық жаттығулар",""],
+["Двигательные навыки","Қозғалыс дағдылары",""],
+["Показ (демонстрация) упражнения","Жаттығуды көрсету",""],
+["Словесная инструкция","Ауызша нұсқау",""],
+["Визуальное расписание","Көрнекі кесте",""],
+["Подсказка","Көмекші нұсқау",""],
+["Подкрепление (поощрение)","Мадақтау; нығайту","В прикладном анализе поведения"],
+["Страховка","Сақтандыру",""],
+["Техника безопасности","Қауіпсіздік техникасы",""],
+["Противопоказания","Қарсы көрсетілімдер",""],
+["Инвентарь","Спорт құрал-жабдықтары",""]]],
+["Физические качества и контроль",[
+["Физические качества","Дене қасиеттері",""],
+["Сила","Күш",""],
+["Быстрота","Жылдамдық",""],
+["Выносливость","Төзімділік",""],
+["Гибкость","Иілгіштік; икемділік",""],
+["Ловкость, координационные способности","Ептілік, үйлесімділік қабілеттері",""],
+["Равновесие","Тепе-теңдік",""],
+["Пространственная ориентировка","Кеңістікте бағдарлау",""],
+["Физическая подготовленность","Дене дайындығы",""],
+["Тестирование","Тестілеу",""],
+["Контрольное упражнение (тест)","Бақылау жаттығуы",""],
+["Норматив","Норматив",""],
+["Нагрузка; дозирование нагрузки","Жүктеме; жүктемені мөлшерлеу",""],
+["Частота сердечных сокращений (ЧСС)","Жүрек соғу жиілігі (ЖСЖ)",""],
+["Самоконтроль","Өзін-өзі бақылау",""],
+["Медицинская группа: основная, подготовительная, специальная","Медициналық топ: негізгі, дайындық, арнайы",""]]],
+["Параспорт",[
+["Паралимпийские игры","Паралимпиада ойындары",""],
+["Сурдлимпийские игры","Сурдлимпиада ойындары",""],
+["Специальная Олимпиада","Арнайы Олимпиада",""],
+["Спортивная классификация","Спорттық жіктеу",""],
+["Спортивный класс","Спорттық класс",""],
+["Бегун-лидер (гид)","Жетекші; лидер",""],
+["Голбол","Голбол",""],
+["Бочча","Бочча",""],
+["Волейбол сидя","Отырып ойналатын волейбол",""],
+["Парадзюдо","Пара дзюдо",""],
+["Сурдодзюдо","Сурдо дзюдо",""],
+["Керлинг на колясках","Арбадағы керлинг",""],
+["Тренер-преподаватель","Жаттықтырушы-оқытушы",""]]]];
+let tf="";
+function terms(){const q=document.getElementById("tq").value.toLowerCase().trim();
+ document.getElementById("tfil").innerHTML=[["","Все темы"],...TERMS.map(t=>[t[0],t[0]])].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${tf===k}">${n}</button>`).join("");
+ let n=0;document.querySelector("#ttab tbody").innerHTML=TERMS.filter(t=>!tf||t[0]===tf).map(([cat,rows])=>{const R=rows.filter(r=>!q||(r[0]+r[1]).toLowerCase().includes(q));n+=R.length;return R.length?`<tr><td colspan="3" style="background:var(--soft);font-weight:800">${cat}</td></tr>`+R.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td style="color:var(--mute)">${r[2]}</td></tr>`).join(""):""}).join("")||'<tr><td colspan="3">Термин не найден.</td></tr>';
+ document.getElementById("tcount").textContent=`Показано терминов: ${n}`;}
+document.getElementById("tfil").addEventListener("click",e=>{const c=e.target.closest(".chip");if(c){tf=c.dataset.k;terms()}});
+document.getElementById("tq").addEventListener("input",terms);
+document.getElementById("tcopy").addEventListener("click",async e=>{const txt=TERMS.map(([c,r])=>c+"\n"+r.map(x=>x[0]+" — "+x[1]).join("\n")).join("\n\n");try{await navigator.clipboard.writeText(txt);e.target.textContent="Скопировано"}catch(err){e.target.textContent="Копирование недоступно"}setTimeout(()=>e.target.textContent="Скопировать словарь",2000)});
+{const n=TERMS.reduce((s,t)=>s+t[1].length,0);document.getElementById("qTerms").textContent=n+" терминов";}
+document.getElementById("ccopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(document.getElementById("cite").textContent);e.target.textContent="Скопировано"}catch(err){e.target.textContent="Выделите текст вручную"}setTimeout(()=>e.target.textContent="Скопировать ссылку",2000)});
+function route(){const h=location.hash.slice(1)||"home";const views={home:"home",books:"books",results:"results",tools:"tools",quiz:"quiz",slovar:"slovar"};
+ let v=views[h];if(!v&&BYSLUG[h]){group(BYSLUG[h]);v="group"}if(!v)v="home";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+(v==="group"?"home":h)));
+ document.querySelectorAll("#nav a[aria-current]").forEach(a=>a.setAttribute("aria-current","page"));
+ window.scrollTo(0,0);}
+window.addEventListener("hashchange",route);
+home();books();medals();calc();hr();quiz();terms();document.getElementById("qBank").textContent=QB.length+" вопросов";route();
+}
+</script>
+</body>
+</html>
